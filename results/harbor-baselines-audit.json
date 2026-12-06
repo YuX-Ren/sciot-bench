@@ -1,0 +1,41 @@
+{
+  "policies": {
+    "zero_experiment": {
+      "mean_score_100": 0.0,
+      "per_task_score_100": {
+        "SCIOT-R01": 0.0,
+        "SCIOT-R02": 0.0,
+        "SCIOT-R03": 0.0,
+        "SCIOT-R04": 0.0
+      }
+    },
+    "constant_midpoint": {
+      "mean_score_100": 8.2,
+      "per_task_score_100": {
+        "SCIOT-R01": 17.2,
+        "SCIOT-R02": 0.98,
+        "SCIOT-R03": 12.03,
+        "SCIOT-R04": 2.57
+      }
+    },
+    "random_uniform": {
+      "mean_score_100": 20.37,
+      "per_task_score_100": {
+        "SCIOT-R01": 22.61,
+        "SCIOT-R02": 26.01,
+        "SCIOT-R03": 30.28,
+        "SCIOT-R04": 2.57
+      }
+    },
+    "textbook_default": {
+      "mean_score_100": 8.56,
+      "per_task_score_100": {
+        "SCIOT-R01": 25.55,
+        "SCIOT-R02": 1.27,
+        "SCIOT-R03": 4.85,
+        "SCIOT-R04": 2.57
+      }
+    }
+  },
+  "max_task_score_across_baselines": 30.28
+}

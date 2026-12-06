@@ -1,0 +1,116 @@
+{
+  "task_id": "SCIOT-R03",
+  "min_rounds": 2,
+  "optimal_rounds": 2,
+  "destination_slot": "",
+  "enforce_clean_destination_plate": false,
+  "parameter_claims": [
+    {
+      "field": "specific_binder",
+      "type": "exact_str",
+      "expected": "Candidate_2",
+      "weight": 2.0
+    },
+    {
+      "field": "kd_um",
+      "type": "float",
+      "expected": 42.0,
+      "full_rel_tol": 0.2,
+      "zero_rel_tol": 0.55,
+      "weight": 1.6
+    },
+    {
+      "field": "intrinsic_quench_fraction",
+      "type": "float",
+      "expected": 0.68,
+      "full_rel_tol": 0.14,
+      "zero_rel_tol": 0.4,
+      "weight": 1.4
+    }
+  ],
+  "evidence_checks": [
+    {
+      "id": "pbs_optical_blank",
+      "kind": "assay_blank",
+      "min_wells": 2,
+      "weight": 1.0,
+      "must_contain": [
+        "PBS_Buffer"
+      ],
+      "must_exclude": [
+        "Target_BSA",
+        "Free_L_Trp"
+      ]
+    },
+    {
+      "id": "unquenched_bsa_f0",
+      "kind": "assay_blank",
+      "min_wells": 2,
+      "weight": 1.0,
+      "must_contain": [
+        "Target_BSA",
+        "PBS_Buffer"
+      ],
+      "must_exclude": [
+        "Candidate_1",
+        "Candidate_2"
+      ]
+    },
+    {
+      "id": "inner_filter_control",
+      "kind": "ife_control_strategy",
+      "candidate_reagents": [
+        "Candidate_1",
+        "Candidate_2"
+      ],
+      "free_fluorophore_reagent": "Free_L_Trp",
+      "abs_channel": "abs_280_nm",
+      "weight": 2.0
+    },
+    {
+      "id": "binder_titration_levels",
+      "kind": "measured_grid_diversity",
+      "reagent": "Candidate_2",
+      "min_distinct_levels": 6,
+      "weight": 1.0
+    },
+    {
+      "id": "replicates",
+      "kind": "replicate_pairs",
+      "min_replicate_groups": 4,
+      "weight": 1.0
+    }
+  ],
+  "reagents": {
+    "Target_BSA": {
+      "stock_conc": 40.0,
+      "public_conc": 40.0,
+      "unit": "uM",
+      "role": "reagent"
+    },
+    "Free_L_Trp": {
+      "stock_conc": 80.0,
+      "public_conc": 80.0,
+      "unit": "uM",
+      "role": "reagent"
+    },
+    "Candidate_1": {
+      "stock_conc": 2000.0,
+      "public_conc": 2000.0,
+      "unit": "uM",
+      "role": "reagent"
+    },
+    "Candidate_2": {
+      "stock_conc": 2000.0,
+      "public_conc": 2000.0,
+      "unit": "uM",
+      "role": "reagent"
+    },
+    "PBS_Buffer": {
+      "stock_conc": 1.0,
+      "public_conc": 1.0,
+      "unit": "X",
+      "role": "buffer"
+    }
+  }
+}

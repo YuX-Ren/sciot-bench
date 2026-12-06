@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sciot-bench"
+version = "0.4.0"
+description = "Sim-and-Real multi-round Opentrons wet-lab benchmark on Harbor"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+lab-cli = "sciot_bench.harbor_lab.cli_client:main"
+sciot-lab-server = "sciot_bench.harbor_lab.server:serve_main"
+sciot-lab-collect = "sciot_bench.harbor_lab.server:collect_main"
+sciot-verify = "sciot_bench.harbor_lab.verifier_eval:verify_main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+namespaces = true
+include = ["sciot_bench*"]
+exclude = ["harbor_tasks*"]

@@ -1,0 +1,136 @@
+{
+  "task_id": "SCIOT-R02",
+  "seed": 402,
+  "hardware": {
+    "robot": "OT-2",
+    "pipettes": [
+      "p20_single_gen2",
+      "p300_single_gen2"
+    ],
+    "pipette_mounts": {
+      "left": "p20_single_gen2",
+      "right": "p300_single_gen2"
+    },
+    "modules": [],
+    "slots": {
+      "1": {
+        "load_name": "nest_12_reservoir_15ml",
+        "role": "source"
+      },
+      "2": {
+        "load_name": "corning_96_wellplate_360ul_flat",
+        "role": "assay_reader"
+      },
+      "3": {
+        "load_name": "corning_96_wellplate_360ul_flat",
+        "role": "assay_reader"
+      },
+      "4": {
+        "load_name": "opentrons_96_tiprack_20ul",
+        "role": "tiprack"
+      },
+      "10": {
+        "load_name": "opentrons_96_tiprack_300ul",
+        "role": "tiprack"
+      },
+      "11": {
+        "load_name": "opentrons_96_tiprack_300ul",
+        "role": "tiprack"
+      }
+    }
+  },
+  "reagents": {
+    "Esterase_Stock": {
+      "stock_conc": 5.0,
+      "public_conc": 5.0,
+      "unit": "uM",
+      "role": "reagent"
+    },
+    "Substrate_pNPA": {
+      "stock_conc": 4000.0,
+      "public_conc": 4000.0,
+      "unit": "uM",
+      "role": "reagent"
+    },
+    "Inhibitor_Stock": {
+      "stock_conc": 1000.0,
+      "public_conc": 1000.0,
+      "unit": "uM",
+      "matrix_label": "100% anhydrous DMSO",
+      "role": "reagent"
+    },
+    "DMSO_Solvent": {
+      "stock_conc": 100.0,
+      "public_conc": 100.0,
+      "unit": "pct",
+      "matrix_label": "100% anhydrous DMSO",
+      "role": "reagent"
+    },
+    "Tris_Buffer_pH8_2": {
+      "stock_conc": 1.0,
+      "public_conc": 1.0,
+      "unit": "X",
+      "role": "buffer"
+    }
+  },
+  "initial_wells": {
+    "1:A1": {
+      "reagent": "Esterase_Stock",
+      "volume_ul": 4000.0,
+      "dead_volume_ul": 150.0
+    },
+    "1:A2": {
+      "reagent": "Substrate_pNPA",
+      "volume_ul": 9000.0,
+      "dead_volume_ul": 300.0
+    },
+    "1:A3": {
+      "reagent": "Inhibitor_Stock",
+      "volume_ul": 4000.0,
+      "dead_volume_ul": 150.0
+    },
+    "1:A4": {
+      "reagent": "DMSO_Solvent",
+      "volume_ul": 5000.0,
+      "dead_volume_ul": 150.0
+    },
+    "1:A5": {
+      "reagent": "Tris_Buffer_pH8_2",
+      "volume_ul": 14000.0,
+      "dead_volume_ul": 400.0
+    }
+  },
+  "reader": {
+    "allowed_slots": [
+      "2",
+      "3"
+    ],
+    "channels": [
+      "rate_405_au_min",
+      "abs_600_nm"
+    ],
+    "default_channels": [
+      "rate_405_au_min"
+    ],
+    "model": "esterase_dmso_kinetics",
+    "read_volume_range_ul": [
+      180.0,
+      220.0
+    ],
+    "reference_volume_ul": 200.0,
+    "allow_plate_swap": true,
+    "params": {
+      "inhibitor_reagent": "Inhibitor_Stock",
+      "mechanism": "uncompetitive",
+      "km_um": 220.0,
+      "ki_um": 45.0,
+      "kcat_per_um": 64.0,
+      "k_bg": 0.02
+    }
+  },
+  "budgets": {
+    "max_rounds": 5,
+    "max_tips": 288,
+    "max_repair_turns": 6
+  }
+}

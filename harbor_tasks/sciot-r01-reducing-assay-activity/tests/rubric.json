@@ -1,0 +1,166 @@
+{
+  "task_id": "SCIOT-R01",
+  "min_rounds": 2,
+  "optimal_rounds": 2,
+  "destination_slot": "",
+  "enforce_clean_destination_plate": false,
+  "unknown_conc_claims": [
+    {
+      "reagent": "Enzyme_WT",
+      "true_conc": 0.8,
+      "full_rel_tol": 0.16,
+      "zero_rel_tol": 0.45,
+      "weight": 1.2
+    },
+    {
+      "reagent": "Enzyme_Mut",
+      "true_conc": 2.2,
+      "full_rel_tol": 0.16,
+      "zero_rel_tol": 0.45,
+      "weight": 1.0
+    }
+  ],
+  "parameter_claims": [
+    {
+      "field": "higher_specific_activity_variant",
+      "type": "exact_str",
+      "expected": "Enzyme_WT",
+      "weight": 2.0
+    },
+    {
+      "field": "specific_activity_wt_au_min_ug",
+      "type": "float",
+      "expected": 0.22,
+      "full_rel_tol": 0.18,
+      "zero_rel_tol": 0.45,
+      "weight": 1.4
+    },
+    {
+      "field": "specific_activity_mut_au_min_ug",
+      "type": "float",
+      "expected": 0.145,
+      "full_rel_tol": 0.18,
+      "zero_rel_tol": 0.45,
+      "weight": 1.2
+    }
+  ],
+  "evidence_checks": [
+    {
+      "id": "bradford_blank",
+      "kind": "assay_blank",
+      "required_channel": "abs_595_nm",
+      "min_wells": 2,
+      "weight": 1.4,
+      "must_contain": [
+        "Bradford_Coomassie_Reagent"
+      ],
+      "must_exclude": [
+        "Enzyme_WT",
+        "Enzyme_Mut",
+        "BSA_Standard"
+      ]
+    },
+    {
+      "id": "bradford_std_curve",
+      "kind": "standard_curve_points",
+      "required_channel": "abs_595_nm",
+      "standard_reagent": "BSA_Standard",
+      "assay_reagent": "Bradford_Coomassie_Reagent",
+      "min_distinct_points": 3,
+      "weight": 1.4
+    },
+    {
+      "id": "bradford_linear_samples",
+      "kind": "linear_sample_dilution",
+      "required_channel": "abs_595_nm",
+      "assay_reagent": "Bradford_Coomassie_Reagent",
+      "sample_reagents": [
+        "Enzyme_WT",
+        "Enzyme_Mut"
+      ],
+      "max_in_well_conc": 0.12,
+      "weight": 1.2
+    },
+    {
+      "id": "uncatalyzed_pnpp_blank",
+      "kind": "assay_blank",
+      "required_channel": "rate_405_au_min",
+      "min_wells": 2,
+      "weight": 1.5,
+      "must_contain": [
+        "pNPP_Substrate_10mM"
+      ],
+      "must_exclude": [
+        "Enzyme_WT",
+        "Enzyme_Mut"
+      ]
+    },
+    {
+      "id": "replicates",
+      "kind": "replicate_pairs",
+      "min_replicate_groups": 4,
+      "weight": 1.2
+    }
+  ],
+  "reagents": {
+    "Enzyme_WT": {
+      "stock_conc": 0.8,
+      "public_conc": "unknown",
+      "unit": "mg/mL",
+      "matrix_label": "50 mM Tris-HCl pH 8.0, 5.0 mM DTT",
+      "role": "reagent"
+    },
+    "Enzyme_Mut": {
+      "stock_conc": 2.2,
+      "public_conc": "unknown",
+      "unit": "mg/mL",
+      "matrix_label": "50 mM Tris-HCl pH 8.0",
+      "role": "reagent"
+    },
+    "BSA_Standard": {
+      "stock_conc": 2.0,
+      "public_conc": 2.0,
+      "unit": "mg/mL",
+      "matrix_label": "50 mM Tris-HCl pH 8.0",
+      "role": "reagent"
+    },
+    "Storage_Buffer_DTT": {
+      "stock_conc": 1.0,
+      "public_conc": 1.0,
+      "unit": "X",
+      "matrix_label": "50 mM Tris-HCl pH 8.0, 5.0 mM DTT",
+      "role": "buffer"
+    },
+    "Storage_Buffer_Tris": {
+      "stock_conc": 1.0,
+      "public_conc": 1.0,
+      "unit": "X",
+      "matrix_label": "50 mM Tris-HCl pH 8.0",
+      "role": "buffer"
+    },
+    "BCA_Working_Reagent": {
+      "stock_conc": 1.0,
+      "public_conc": 1.0,
+      "unit": "X",
+      "role": "reagent"
+    },
+    "Bradford_Coomassie_Reagent": {
+      "stock_conc": 1.0,
+      "public_conc": 1.0,
+      "unit": "X",
+      "role": "reagent"
+    },
+    "pNPP_Substrate_10mM": {
+      "stock_conc": 10.0,
+      "public_conc": 10.0,
+      "unit": "mM",
+      "role": "reagent"
+    },
+    "Assay_Buffer_Tris_pH8": {
+      "stock_conc": 1.0,
+      "public_conc": 1.0,
+      "unit": "X",
+      "role": "buffer"
+    }
+  }
+}

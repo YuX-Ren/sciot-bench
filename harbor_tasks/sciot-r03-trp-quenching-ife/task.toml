@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+[task]
+name = "sciot-bench/sciot-r03-trp-quenching-ife"
+version = "0.4.0"
+description = "Screen two candidate ligands against BSA Trp fluorescence and determine true binding Kd under optical inner-filter interference."
+keywords = ["wet-lab", "opentrons", "ligand-screening", "inner-filter-effect", "real-anchor"]
+
+[[task.authors]]
+name = "SciOT-Bench Team"
+
+[metadata]
+task_id = "SCIOT-R03"
+domain = "biochemistry"
+difficulty = "hard"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 4096
+storage_mb = 4096
+workdir = "/app"
+
+[verifier]
+timeout_sec = 180.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+
+[[verifier.collect]]
+service = "lab-bench"
+command = "sciot-lab-collect /var/lib/lab-bench/evidence"
+timeout_sec = 30.0
+
+[[artifacts]]
+service = "lab-bench"
+source = "/var/lib/lab-bench/evidence"
+destination = "lab-bench-evidence"

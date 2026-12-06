@@ -1,0 +1,33 @@
+FROM python:3.12-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash \
+    ca-certificates \
+    curl \
+    jq \
+    nodejs \
+    npm \
+    ripgrep \
+    && npm install -g @openai/codex \
+    && codex --version \
+    && npm cache clean --force \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/sciot-runtime
+
+COPY docker/requirements-container.txt /opt/sciot-runtime/requirements.txt
+RUN pip install --no-cache-dir -r /opt/sciot-runtime/requirements.txt
+
+# Copy ONLY generic engine code (zero task configs, zero hidden constants, zero rubrics)
+COPY docker/pyproject-container.toml /opt/sciot-runtime/pyproject.toml
+COPY sciot_bench /opt/sciot-runtime/sciot_bench
+
+RUN pip install --no-cache-dir --no-deps /opt/sciot-runtime \
+    && mkdir -p /app /artifacts /logs/verifier
+
+WORKDIR /app

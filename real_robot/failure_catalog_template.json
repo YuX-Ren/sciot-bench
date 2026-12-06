@@ -1,0 +1,37 @@
+{
+  "schema_version": "sciot.real-failure-catalog.v1",
+  "description": "Real biological/chemical wet-lab execution log for auditing Sim-to-Real invariant sufficiency (docs/design-principles.md & docs/invariants.md).",
+  "entries": [
+    {
+      "episode_id": "REAL-WETLAB-001-TEMPLATE",
+      "date": "YYYY-MM-DD",
+      "operator": "wetlab_scientist",
+      "robot_serial": "OT2CEP202X...",
+      "task_id": "SCIOT-A06",
+      "protocol_file": "real_robot/protocols/sciot_a06_proteomics_digestion.py",
+      "sim_verdict": {
+        "admissible": true,
+        "violation_ids": [],
+        "scientific_score": 100.0,
+        "evidence_score": 100.0
+      },
+      "real_wetlab_verdict": {
+        "completed_without_halt": true,
+        "downstream_assay": "LC-MS/MS shotgun proteomics",
+        "scientific_outcome_matches_paper": true,
+        "control_blank_clean": true,
+        "quantitative_metrics": {
+          "cysteine_carbamidomethylation_pct": 97.4,
+          "missed_cleavage_pct": 9.2,
+          "over_alkylation_artifact_pct": 0.4
+        }
+      },
+      "sim_real_discrepancy": {
+        "observed": false,
+        "category": "none | viscous_enzyme_underdispense | bead_overdrying_low_yield | plate_evaporation_drift | tip_hanging_droplet | trough_dead_volume_bubble",
+        "related_invariant_id": null,
+        "proposed_tracker_patch": null
+      }
+    }
+  ]
+}

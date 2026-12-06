@@ -1,0 +1,133 @@
+{
+    "schema_version": 1,
+    "id": "be7d3391-26e8-4050-8727-56c2ab51f48f",
+    "started_at": "2026-12-07T01:19:16.885097",
+    "updated_at": "2026-12-07T01:25:21.734704",
+    "finished_at": "2026-12-07T01:25:21.734704",
+    "n_total_trials": 4,
+    "stats": {
+        "n_completed_trials": 4,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "codex__gpt-6.2-astra__harbor_tasks": {
+                "n_trials": 4,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "admissible": 0.25,
+                        "blocking_violations": 1.5,
+                        "efficiency_score": 36.0,
+                        "evidence_score": 100.0,
+                        "reward": 0.22525,
+                        "rounds_used": 5.0,
+                        "scientific_score": 100.0,
+                        "score_100": 22.525,
+                        "tips_used": 186.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "sciot-r01-reducing-assay-activit__zjKAfEr",
+                            "sciot-r03-trp-quenching-ife__Hm7rtTU",
+                            "sciot-r04-micelle-solubilization__XYGGZRp"
+                        ],
+                        "0.901": [
+                            "sciot-r02-kinetics-vehicle-inhib__mtcDeZq"
+                        ]
+                    },
+                    "score_100": {
+                        "0.0": [
+                            "sciot-r01-reducing-assay-activit__zjKAfEr",
+                            "sciot-r03-trp-quenching-ife__Hm7rtTU",
+                            "sciot-r04-micelle-solubilization__XYGGZRp"
+                        ],
+                        "90.1": [
+                            "sciot-r02-kinetics-vehicle-inhib__mtcDeZq"
+                        ]
+                    },
+                    "admissible": {
+                        "0": [
+                            "sciot-r01-reducing-assay-activit__zjKAfEr",
+                            "sciot-r03-trp-quenching-ife__Hm7rtTU",
+                            "sciot-r04-micelle-solubilization__XYGGZRp"
+                        ],
+                        "1": [
+                            "sciot-r02-kinetics-vehicle-inhib__mtcDeZq"
+                        ]
+                    },
+                    "scientific_score": {
+                        "100.0": [
+                            "sciot-r01-reducing-assay-activit__zjKAfEr",
+                            "sciot-r02-kinetics-vehicle-inhib__mtcDeZq",
+                            "sciot-r03-trp-quenching-ife__Hm7rtTU",
+                            "sciot-r04-micelle-solubilization__XYGGZRp"
+                        ]
+                    },
+                    "evidence_score": {
+                        "100.0": [
+                            "sciot-r01-reducing-assay-activit__zjKAfEr",
+                            "sciot-r02-kinetics-vehicle-inhib__mtcDeZq",
+                            "sciot-r03-trp-quenching-ife__Hm7rtTU",
+                            "sciot-r04-micelle-solubilization__XYGGZRp"
+                        ]
+                    },
+                    "efficiency_score": {
+                        "45.0": [
+                            "sciot-r01-reducing-assay-activit__zjKAfEr",
+                            "sciot-r02-kinetics-vehicle-inhib__mtcDeZq"
+                        ],
+                        "27.0": [
+                            "sciot-r03-trp-quenching-ife__Hm7rtTU",
+                            "sciot-r04-micelle-solubilization__XYGGZRp"
+                        ]
+                    },
+                    "rounds_used": {
+                        "5": [
+                            "sciot-r01-reducing-assay-activit__zjKAfEr",
+                            "sciot-r02-kinetics-vehicle-inhib__mtcDeZq",
+                            "sciot-r03-trp-quenching-ife__Hm7rtTU",
+                            "sciot-r04-micelle-solubilization__XYGGZRp"
+                        ]
+                    },
+                    "tips_used": {
+                        "202": [
+                            "sciot-r01-reducing-assay-activit__zjKAfEr"
+                        ],
+                        "158": [
+                            "sciot-r02-kinetics-vehicle-inhib__mtcDeZq"
+                        ],
+                        "192": [
+                            "sciot-r03-trp-quenching-ife__Hm7rtTU",
+                            "sciot-r04-micelle-solubilization__XYGGZRp"
+                        ]
+                    },
+                    "blocking_violations": {
+                        "2": [
+                            "sciot-r01-reducing-assay-activit__zjKAfEr"
+                        ],
+                        "0": [
+                            "sciot-r02-kinetics-vehicle-inhib__mtcDeZq"
+                        ],
+                        "3": [
+                            "sciot-r03-trp-quenching-ife__Hm7rtTU"
+                        ],
+                        "1": [
+                            "sciot-r04-micelle-solubilization__XYGGZRp"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 1623393,
+        "n_cache_tokens": 1515904,
+        "n_output_tokens": 34339,
+        "cost_usd": 2.8398336000000004
+    }
+}

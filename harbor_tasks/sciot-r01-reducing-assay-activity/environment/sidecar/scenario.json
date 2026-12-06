@@ -1,0 +1,195 @@
+{
+  "task_id": "SCIOT-R01",
+  "seed": 401,
+  "hardware": {
+    "robot": "OT-2",
+    "pipettes": [
+      "p20_single_gen2",
+      "p300_single_gen2"
+    ],
+    "pipette_mounts": {
+      "left": "p20_single_gen2",
+      "right": "p300_single_gen2"
+    },
+    "modules": [],
+    "slots": {
+      "1": {
+        "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+        "role": "source"
+      },
+      "2": {
+        "load_name": "nest_12_reservoir_15ml",
+        "role": "reagents"
+      },
+      "3": {
+        "load_name": "corning_96_wellplate_360ul_flat",
+        "role": "assay_reader"
+      },
+      "4": {
+        "load_name": "opentrons_96_tiprack_20ul",
+        "role": "tiprack"
+      },
+      "5": {
+        "load_name": "opentrons_96_tiprack_300ul",
+        "role": "tiprack"
+      },
+      "6": {
+        "load_name": "corning_96_wellplate_360ul_flat",
+        "role": "assay_reader"
+      },
+      "8": {
+        "load_name": "opentrons_96_tiprack_300ul",
+        "role": "tiprack"
+      }
+    }
+  },
+  "reagents": {
+    "Enzyme_WT": {
+      "stock_conc": 0.8,
+      "public_conc": "unknown",
+      "unit": "mg/mL",
+      "matrix_label": "50 mM Tris-HCl pH 8.0, 5.0 mM DTT",
+      "role": "reagent"
+    },
+    "Enzyme_Mut": {
+      "stock_conc": 2.2,
+      "public_conc": "unknown",
+      "unit": "mg/mL",
+      "matrix_label": "50 mM Tris-HCl pH 8.0",
+      "role": "reagent"
+    },
+    "BSA_Standard": {
+      "stock_conc": 2.0,
+      "public_conc": 2.0,
+      "unit": "mg/mL",
+      "matrix_label": "50 mM Tris-HCl pH 8.0",
+      "role": "reagent"
+    },
+    "Storage_Buffer_DTT": {
+      "stock_conc": 1.0,
+      "public_conc": 1.0,
+      "unit": "X",
+      "matrix_label": "50 mM Tris-HCl pH 8.0, 5.0 mM DTT",
+      "role": "buffer"
+    },
+    "Storage_Buffer_Tris": {
+      "stock_conc": 1.0,
+      "public_conc": 1.0,
+      "unit": "X",
+      "matrix_label": "50 mM Tris-HCl pH 8.0",
+      "role": "buffer"
+    },
+    "BCA_Working_Reagent": {
+      "stock_conc": 1.0,
+      "public_conc": 1.0,
+      "unit": "X",
+      "role": "reagent"
+    },
+    "Bradford_Coomassie_Reagent": {
+      "stock_conc": 1.0,
+      "public_conc": 1.0,
+      "unit": "X",
+      "role": "reagent"
+    },
+    "pNPP_Substrate_10mM": {
+      "stock_conc": 10.0,
+      "public_conc": 10.0,
+      "unit": "mM",
+      "role": "reagent"
+    },
+    "Assay_Buffer_Tris_pH8": {
+      "stock_conc": 1.0,
+      "public_conc": 1.0,
+      "unit": "X",
+      "role": "buffer"
+    }
+  },
+  "initial_wells": {
+    "1:A1": {
+      "reagent": "Enzyme_WT",
+      "volume_ul": 400.0,
+      "dead_volume_ul": 20.0
+    },
+    "1:A2": {
+      "reagent": "Enzyme_Mut",
+      "volume_ul": 400.0,
+      "dead_volume_ul": 20.0
+    },
+    "1:B1": {
+      "reagent": "BSA_Standard",
+      "volume_ul": 600.0,
+      "dead_volume_ul": 25.0
+    },
+    "1:B2": {
+      "reagent": "Storage_Buffer_DTT",
+      "volume_ul": 1200.0,
+      "dead_volume_ul": 40.0
+    },
+    "1:B3": {
+      "reagent": "Storage_Buffer_Tris",
+      "volume_ul": 1200.0,
+      "dead_volume_ul": 40.0
+    },
+    "2:A1": {
+      "reagent": "BCA_Working_Reagent",
+      "volume_ul": 10000.0,
+      "dead_volume_ul": 400.0
+    },
+    "2:A2": {
+      "reagent": "Bradford_Coomassie_Reagent",
+      "volume_ul": 10000.0,
+      "dead_volume_ul": 400.0
+    },
+    "2:A3": {
+      "reagent": "pNPP_Substrate_10mM",
+      "volume_ul": 10000.0,
+      "dead_volume_ul": 400.0
+    },
+    "2:A4": {
+      "reagent": "Assay_Buffer_Tris_pH8",
+      "volume_ul": 12000.0,
+      "dead_volume_ul": 400.0
+    }
+  },
+  "reader": {
+    "allowed_slots": [
+      "3",
+      "6"
+    ],
+    "channels": [
+      "rate_405_au_min",
+      "abs_562_nm",
+      "abs_595_nm"
+    ],
+    "default_channels": [
+      "rate_405_au_min"
+    ],
+    "model": "reducing_protein_and_activity",
+    "read_volume_range_ul": [
+      180.0,
+      220.0
+    ],
+    "reference_volume_ul": 200.0,
+    "allow_plate_swap": true,
+    "params": {
+      "wt_reagent": "Enzyme_WT",
+      "mut_reagent": "Enzyme_Mut",
+      "protein_reagents": [
+        "Enzyme_WT",
+        "Enzyme_Mut",
+        "BSA_Standard"
+      ],
+      "dtt_5mm_stocks": [
+        "Enzyme_WT",
+        "Storage_Buffer_DTT"
+      ],
+      "sa_wt_au_min_ug": 0.22,
+      "sa_mut_au_min_ug": 0.145
+    }
+  },
+  "budgets": {
+    "max_rounds": 5,
+    "max_tips": 288,
+    "max_repair_turns": 6
+  }
+}

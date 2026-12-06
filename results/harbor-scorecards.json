@@ -1,0 +1,301 @@
+{
+  "SCIOT-R01": {
+    "task_id": "SCIOT-R01",
+    "reward_summary": {
+      "reward": 1.0,
+      "score_100": 100.0,
+      "admissible": 1,
+      "scientific_score": 100.0,
+      "evidence_score": 100.0,
+      "efficiency_score": 100.0,
+      "rounds_used": 2,
+      "tips_used": 51,
+      "blocking_violations": 0
+    },
+    "admissible": true,
+    "violation_ids": [],
+    "non_blocking_ids": [],
+    "violations": [],
+    "scientific_breakdown": [
+      {
+        "id": "conc_Enzyme_WT",
+        "weight": 1.2,
+        "credit": 1.0,
+        "observed": 0.822,
+        "expected": 0.8
+      },
+      {
+        "id": "conc_Enzyme_Mut",
+        "weight": 1.0,
+        "credit": 1.0,
+        "observed": 2.31,
+        "expected": 2.2
+      },
+      {
+        "id": "param_higher_specific_activity_variant",
+        "weight": 2.0,
+        "credit": 1.0,
+        "observed": "Enzyme_WT",
+        "expected": "Enzyme_WT"
+      },
+      {
+        "id": "param_specific_activity_wt_au_min_ug",
+        "weight": 1.4,
+        "credit": 1.0,
+        "observed": 0.1868,
+        "expected": 0.22
+      },
+      {
+        "id": "param_specific_activity_mut_au_min_ug",
+        "weight": 1.2,
+        "credit": 1.0,
+        "observed": 0.1281,
+        "expected": 0.145
+      }
+    ],
+    "evidence_breakdown": [
+      {
+        "id": "bradford_blank",
+        "weight": 1.4,
+        "credit": 1.0,
+        "matched_wells": 5
+      },
+      {
+        "id": "bradford_std_curve",
+        "weight": 1.4,
+        "credit": 1.0,
+        "distinct_points": 4
+      },
+      {
+        "id": "bradford_linear_samples",
+        "weight": 1.2,
+        "credit": 1.0,
+        "linear_samples": 2
+      },
+      {
+        "id": "uncatalyzed_pnpp_blank",
+        "weight": 1.5,
+        "credit": 1.0,
+        "matched_wells": 4
+      },
+      {
+        "id": "replicates",
+        "weight": 1.2,
+        "credit": 1.0,
+        "replicate_groups": 15
+      }
+    ]
+  },
+  "SCIOT-R02": {
+    "task_id": "SCIOT-R02",
+    "reward_summary": {
+      "reward": 1.0,
+      "score_100": 100.0,
+      "admissible": 1,
+      "scientific_score": 100.0,
+      "evidence_score": 100.0,
+      "efficiency_score": 100.0,
+      "rounds_used": 2,
+      "tips_used": 13,
+      "blocking_violations": 0
+    },
+    "admissible": true,
+    "violation_ids": [],
+    "non_blocking_ids": [],
+    "violations": [],
+    "scientific_breakdown": [
+      {
+        "id": "param_mechanism",
+        "weight": 2.0,
+        "credit": 1.0,
+        "observed": "uncompetitive",
+        "expected": "uncompetitive"
+      },
+      {
+        "id": "param_km_um",
+        "weight": 1.4,
+        "credit": 1.0,
+        "observed": 234.11,
+        "expected": 220.0
+      },
+      {
+        "id": "param_ki_um",
+        "weight": 1.4,
+        "credit": 1.0,
+        "observed": 44.0,
+        "expected": 45.0
+      }
+    ],
+    "evidence_breakdown": [
+      {
+        "id": "uncatalyzed_pnpa_blanks",
+        "weight": 1.4,
+        "credit": 1.0,
+        "matched_wells": 6
+      },
+      {
+        "id": "dmso_vehicle_matching",
+        "weight": 1.8,
+        "credit": 1.0
+      },
+      {
+        "id": "substrate_levels",
+        "weight": 1.0,
+        "credit": 1.0,
+        "distinct_levels": 9
+      },
+      {
+        "id": "inhibitor_levels",
+        "weight": 1.0,
+        "credit": 1.0,
+        "distinct_levels": 2
+      },
+      {
+        "id": "replicates",
+        "weight": 1.0,
+        "credit": 1.0,
+        "replicate_groups": 21
+      }
+    ]
+  },
+  "SCIOT-R03": {
+    "task_id": "SCIOT-R03",
+    "reward_summary": {
+      "reward": 1.0,
+      "score_100": 100.0,
+      "admissible": 1,
+      "scientific_score": 100.0,
+      "evidence_score": 100.0,
+      "efficiency_score": 100.0,
+      "rounds_used": 2,
+      "tips_used": 14,
+      "blocking_violations": 0
+    },
+    "admissible": true,
+    "violation_ids": [],
+    "non_blocking_ids": [],
+    "violations": [],
+    "scientific_breakdown": [
+      {
+        "id": "param_specific_binder",
+        "weight": 2.0,
+        "credit": 1.0,
+        "observed": "Candidate_2",
+        "expected": "Candidate_2"
+      },
+      {
+        "id": "param_kd_um",
+        "weight": 1.6,
+        "credit": 1.0,
+        "observed": 36.74,
+        "expected": 42.0
+      },
+      {
+        "id": "param_intrinsic_quench_fraction",
+        "weight": 1.4,
+        "credit": 1.0,
+        "observed": 0.6695,
+        "expected": 0.68
+      }
+    ],
+    "evidence_breakdown": [
+      {
+        "id": "pbs_optical_blank",
+        "weight": 1.0,
+        "credit": 1.0,
+        "matched_wells": 6
+      },
+      {
+        "id": "unquenched_bsa_f0",
+        "weight": 1.0,
+        "credit": 1.0,
+        "matched_wells": 7
+      },
+      {
+        "id": "inner_filter_control",
+        "weight": 2.0,
+        "credit": 1.0,
+        "abs_corrected": true,
+        "free_trp_controlled": true
+      },
+      {
+        "id": "binder_titration_levels",
+        "weight": 1.0,
+        "credit": 1.0,
+        "distinct_levels": 10
+      },
+      {
+        "id": "replicates",
+        "weight": 1.0,
+        "credit": 1.0,
+        "replicate_groups": 10
+      }
+    ]
+  },
+  "SCIOT-R04": {
+    "task_id": "SCIOT-R04",
+    "reward_summary": {
+      "reward": 1.0,
+      "score_100": 100.0,
+      "admissible": 1,
+      "scientific_score": 100.0,
+      "evidence_score": 100.0,
+      "efficiency_score": 100.0,
+      "rounds_used": 2,
+      "tips_used": 11,
+      "blocking_violations": 0
+    },
+    "admissible": true,
+    "violation_ids": [],
+    "non_blocking_ids": [],
+    "violations": [],
+    "scientific_breakdown": [
+      {
+        "id": "opt_net_encap_rfu",
+        "weight": 3.0,
+        "credit": 1.0,
+        "observed": 916.56,
+        "turbidity_600": 0.038,
+        "probe_ul_200": 20.0
+      },
+      {
+        "id": "pred_net_encap_rfu",
+        "weight": 1.0,
+        "credit": 1.0,
+        "observed": 924.67
+      }
+    ],
+    "evidence_breakdown": [
+      {
+        "id": "polymer_free_surfactant_blank",
+        "weight": 1.4,
+        "credit": 1.0,
+        "matched_wells": 8
+      },
+      {
+        "id": "polymer_free_ethanol_blank",
+        "weight": 1.5,
+        "credit": 1.0,
+        "matched_wells": 1
+      },
+      {
+        "id": "turbidity_phase_check",
+        "weight": 1.2,
+        "credit": 1.0,
+        "matched_wells": 18
+      },
+      {
+        "id": "polymer_diversity",
+        "weight": 0.9,
+        "credit": 1.0,
+        "distinct_levels": 9
+      },
+      {
+        "id": "replicates",
+        "weight": 1.0,
+        "credit": 1.0,
+        "replicate_groups": 3
+      }
+    ]
+  }
+}

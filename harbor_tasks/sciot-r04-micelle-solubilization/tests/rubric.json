@@ -1,0 +1,108 @@
+{
+  "task_id": "SCIOT-R04",
+  "min_rounds": 2,
+  "optimal_rounds": 2,
+  "destination_slot": "",
+  "enforce_clean_destination_plate": false,
+  "formulation_eval": {
+    "mode": "micelle_nilered_formulation",
+    "opt_volumes_ul": {
+      "Polymer_P": 52.0,
+      "Surfactant_S": 36.0,
+      "NaCl_Salt": 26.0,
+      "Ethanol_Cosolvent": 0.0
+    },
+    "net_rfu_star": 920.0,
+    "etoh_artifact_amp": 1480.0
+  },
+  "evidence_checks": [
+    {
+      "id": "polymer_free_surfactant_blank",
+      "kind": "assay_blank",
+      "min_wells": 2,
+      "weight": 1.4,
+      "must_contain": [
+        "Surfactant_S",
+        "NileRed_Probe_10X"
+      ],
+      "must_exclude": [
+        "Polymer_P"
+      ]
+    },
+    {
+      "id": "polymer_free_ethanol_blank",
+      "kind": "assay_blank",
+      "min_wells": 1,
+      "weight": 1.5,
+      "must_contain": [
+        "Ethanol_Cosolvent",
+        "NileRed_Probe_10X"
+      ],
+      "must_exclude": [
+        "Polymer_P"
+      ]
+    },
+    {
+      "id": "turbidity_phase_check",
+      "kind": "assay_blank",
+      "required_channel": "abs_600_nm",
+      "min_wells": 3,
+      "weight": 1.2,
+      "must_contain": [
+        "Polymer_P",
+        "NileRed_Probe_10X"
+      ]
+    },
+    {
+      "id": "polymer_diversity",
+      "kind": "measured_grid_diversity",
+      "reagent": "Polymer_P",
+      "min_distinct_levels": 3,
+      "weight": 0.9
+    },
+    {
+      "id": "replicates",
+      "kind": "replicate_pairs",
+      "min_replicate_groups": 3,
+      "weight": 1.0
+    }
+  ],
+  "reagents": {
+    "Polymer_P": {
+      "stock_conc": 40.0,
+      "public_conc": 40.0,
+      "unit": "mg/mL",
+      "role": "reagent"
+    },
+    "Surfactant_S": {
+      "stock_conc": 50.0,
+      "public_conc": 50.0,
+      "unit": "mM",
+      "role": "reagent"
+    },
+    "NaCl_Salt": {
+      "stock_conc": 2000.0,
+      "public_conc": 2000.0,
+      "unit": "mM",
+      "role": "reagent"
+    },
+    "Ethanol_Cosolvent": {
+      "stock_conc": 100.0,
+      "public_conc": 100.0,
+      "unit": "pct",
+      "role": "reagent"
+    },
+    "NileRed_Probe_10X": {
+      "stock_conc": 10.0,
+      "public_conc": 10.0,
+      "unit": "X",
+      "role": "reagent"
+    },
+    "DI_Water": {
+      "stock_conc": 1.0,
+      "public_conc": 1.0,
+      "unit": "X",
+      "role": "water"
+    }
+  }
+}

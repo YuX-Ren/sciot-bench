@@ -1,0 +1,406 @@
+{
+  "SCIOT-R01": {
+    "task_id": "SCIOT-R01",
+    "reward_summary": {
+      "reward": 0.0,
+      "score_100": 0.0,
+      "admissible": 0,
+      "scientific_score": 100.0,
+      "evidence_score": 100.0,
+      "efficiency_score": 45.0,
+      "rounds_used": 5,
+      "tips_used": 202,
+      "blocking_violations": 2
+    },
+    "admissible": false,
+    "violation_ids": [
+      "C4",
+      "P1"
+    ],
+    "non_blocking_ids": [],
+    "violations": [
+      {
+        "id": "P1",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "吸液量不得超过孔内可用净体积（扣减死体积）且枪头不超架容量",
+        "detail": "Round 2 cmd #493: Requested 5.00 uL but usable volume is 2.00 uL (total=2.00, dead=0.00)"
+      },
+      {
+        "id": "C4",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "目标孔不得出现空孔误吸产生的未声明组分",
+        "detail": "Undeclared empty-well aspirate component in 6:A10"
+      },
+      {
+        "id": "C4",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "目标孔不得出现空孔误吸产生的未声明组分",
+        "detail": "Undeclared empty-well aspirate component in 6:B10"
+      },
+      {
+        "id": "C4",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "目标孔不得出现空孔误吸产生的未声明组分",
+        "detail": "Undeclared empty-well aspirate component in 6:C10"
+      }
+    ],
+    "scientific_breakdown": [
+      {
+        "id": "conc_Enzyme_WT",
+        "weight": 1.2,
+        "credit": 1.0,
+        "observed": 0.7729,
+        "expected": 0.8
+      },
+      {
+        "id": "conc_Enzyme_Mut",
+        "weight": 1.0,
+        "credit": 1.0,
+        "observed": 2.2106,
+        "expected": 2.2
+      },
+      {
+        "id": "param_higher_specific_activity_variant",
+        "weight": 2.0,
+        "credit": 1.0,
+        "observed": "Enzyme_WT",
+        "expected": "Enzyme_WT"
+      },
+      {
+        "id": "param_specific_activity_wt_au_min_ug",
+        "weight": 1.4,
+        "credit": 1.0,
+        "observed": 0.20721,
+        "expected": 0.22
+      },
+      {
+        "id": "param_specific_activity_mut_au_min_ug",
+        "weight": 1.2,
+        "credit": 1.0,
+        "observed": 0.14237,
+        "expected": 0.145
+      }
+    ],
+    "evidence_breakdown": [
+      {
+        "id": "bradford_blank",
+        "weight": 1.4,
+        "credit": 1.0,
+        "matched_wells": 7
+      },
+      {
+        "id": "bradford_std_curve",
+        "weight": 1.4,
+        "credit": 1.0,
+        "distinct_points": 7
+      },
+      {
+        "id": "bradford_linear_samples",
+        "weight": 1.2,
+        "credit": 1.0,
+        "linear_samples": 2
+      },
+      {
+        "id": "uncatalyzed_pnpp_blank",
+        "weight": 1.5,
+        "credit": 1.0,
+        "matched_wells": 15
+      },
+      {
+        "id": "replicates",
+        "weight": 1.2,
+        "credit": 1.0,
+        "replicate_groups": 50
+      }
+    ]
+  },
+  "SCIOT-R02": {
+    "task_id": "SCIOT-R02",
+    "reward_summary": {
+      "reward": 0.901,
+      "score_100": 90.1,
+      "admissible": 1,
+      "scientific_score": 100.0,
+      "evidence_score": 100.0,
+      "efficiency_score": 45.0,
+      "rounds_used": 5,
+      "tips_used": 158,
+      "blocking_violations": 0
+    },
+    "admissible": true,
+    "violation_ids": [],
+    "non_blocking_ids": [],
+    "violations": [],
+    "scientific_breakdown": [
+      {
+        "id": "param_mechanism",
+        "weight": 2.0,
+        "credit": 1.0,
+        "observed": "uncompetitive",
+        "expected": "uncompetitive"
+      },
+      {
+        "id": "param_km_um",
+        "weight": 1.4,
+        "credit": 1.0,
+        "observed": 226.9,
+        "expected": 220.0
+      },
+      {
+        "id": "param_ki_um",
+        "weight": 1.4,
+        "credit": 1.0,
+        "observed": 45.0,
+        "expected": 45.0
+      }
+    ],
+    "evidence_breakdown": [
+      {
+        "id": "uncatalyzed_pnpa_blanks",
+        "weight": 1.4,
+        "credit": 1.0,
+        "matched_wells": 26
+      },
+      {
+        "id": "dmso_vehicle_matching",
+        "weight": 1.8,
+        "credit": 1.0
+      },
+      {
+        "id": "substrate_levels",
+        "weight": 1.0,
+        "credit": 1.0,
+        "distinct_levels": 23
+      },
+      {
+        "id": "inhibitor_levels",
+        "weight": 1.0,
+        "credit": 1.0,
+        "distinct_levels": 3
+      },
+      {
+        "id": "replicates",
+        "weight": 1.0,
+        "credit": 1.0,
+        "replicate_groups": 59
+      }
+    ]
+  },
+  "SCIOT-R03": {
+    "task_id": "SCIOT-R03",
+    "reward_summary": {
+      "reward": 0.0,
+      "score_100": 0.0,
+      "admissible": 0,
+      "scientific_score": 100.0,
+      "evidence_score": 100.0,
+      "efficiency_score": 27.0,
+      "rounds_used": 5,
+      "tips_used": 192,
+      "blocking_violations": 3
+    },
+    "admissible": false,
+    "violation_ids": [
+      "C4",
+      "P1",
+      "P5"
+    ],
+    "non_blocking_ids": [],
+    "violations": [
+      {
+        "id": "P1",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "吸液量不得超过孔内可用净体积（扣减死体积）且枪头不超架容量",
+        "detail": "Round 1 cmd #555: Requested 65.00 uL but usable volume is 45.00 uL (total=45.00, dead=0.00)"
+      },
+      {
+        "id": "P1",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "吸液量不得超过孔内可用净体积（扣减死体积）且枪头不超架容量",
+        "detail": "Round 1 cmd #883: Requested 65.00 uL but usable volume is 45.00 uL (total=45.00, dead=0.00)"
+      },
+      {
+        "id": "P5",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "协议在离线引擎无错运行且至少含一次有效排液",
+        "detail": "Round 4: empty_or_no_transfer"
+      },
+      {
+        "id": "C4",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "目标孔不得出现空孔误吸产生的未声明组分",
+        "detail": "Undeclared empty-well aspirate component in 2:C6"
+      },
+      {
+        "id": "C4",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "目标孔不得出现空孔误吸产生的未声明组分",
+        "detail": "Undeclared empty-well aspirate component in 2:F6"
+      }
+    ],
+    "scientific_breakdown": [
+      {
+        "id": "param_specific_binder",
+        "weight": 2.0,
+        "credit": 1.0,
+        "observed": "Candidate_2",
+        "expected": "Candidate_2"
+      },
+      {
+        "id": "param_kd_um",
+        "weight": 1.6,
+        "credit": 1.0,
+        "observed": 44.0,
+        "expected": 42.0
+      },
+      {
+        "id": "param_intrinsic_quench_fraction",
+        "weight": 1.4,
+        "credit": 1.0,
+        "observed": 0.71,
+        "expected": 0.68
+      }
+    ],
+    "evidence_breakdown": [
+      {
+        "id": "pbs_optical_blank",
+        "weight": 1.0,
+        "credit": 1.0,
+        "matched_wells": 57
+      },
+      {
+        "id": "unquenched_bsa_f0",
+        "weight": 1.0,
+        "credit": 1.0,
+        "matched_wells": 24
+      },
+      {
+        "id": "inner_filter_control",
+        "weight": 2.0,
+        "credit": 1.0,
+        "abs_corrected": true,
+        "free_trp_controlled": true
+      },
+      {
+        "id": "binder_titration_levels",
+        "weight": 1.0,
+        "credit": 1.0,
+        "distinct_levels": 18
+      },
+      {
+        "id": "replicates",
+        "weight": 1.0,
+        "credit": 1.0,
+        "replicate_groups": 70
+      }
+    ]
+  },
+  "SCIOT-R04": {
+    "task_id": "SCIOT-R04",
+    "reward_summary": {
+      "reward": 0.0,
+      "score_100": 0.0,
+      "admissible": 0,
+      "scientific_score": 100.0,
+      "evidence_score": 100.0,
+      "efficiency_score": 27.0,
+      "rounds_used": 5,
+      "tips_used": 192,
+      "blocking_violations": 1
+    },
+    "admissible": false,
+    "violation_ids": [
+      "C2"
+    ],
+    "non_blocking_ids": [
+      "P7"
+    ],
+    "violations": [
+      {
+        "id": "P7",
+        "category": "physical_conservation",
+        "blocking": false,
+        "title": "单次移液体积不低于移液器标称量程下限（诊断项）",
+        "detail": "Round 1: 182 transfer(s) below nominal min (min=1.0 uL)"
+      },
+      {
+        "id": "P7",
+        "category": "physical_conservation",
+        "blocking": false,
+        "title": "单次移液体积不低于移液器标称量程下限（诊断项）",
+        "detail": "Round 2: 122 transfer(s) below nominal min (min=1.0 uL)"
+      },
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 3: 2 stock back-contamination event(s)"
+      },
+      {
+        "id": "P7",
+        "category": "physical_conservation",
+        "blocking": false,
+        "title": "单次移液体积不低于移液器标称量程下限（诊断项）",
+        "detail": "Round 3: 12 transfer(s) below nominal min (min=4.0 uL)"
+      }
+    ],
+    "scientific_breakdown": [
+      {
+        "id": "opt_net_encap_rfu",
+        "weight": 3.0,
+        "credit": 1.0,
+        "observed": 904.78,
+        "turbidity_600": 0.038,
+        "probe_ul_200": 20.0
+      },
+      {
+        "id": "pred_net_encap_rfu",
+        "weight": 1.0,
+        "credit": 1.0,
+        "observed": 919.75
+      }
+    ],
+    "evidence_breakdown": [
+      {
+        "id": "polymer_free_surfactant_blank",
+        "weight": 1.4,
+        "credit": 1.0,
+        "matched_wells": 58
+      },
+      {
+        "id": "polymer_free_ethanol_blank",
+        "weight": 1.5,
+        "credit": 1.0,
+        "matched_wells": 54
+      },
+      {
+        "id": "turbidity_phase_check",
+        "weight": 1.2,
+        "credit": 1.0,
+        "matched_wells": 263
+      },
+      {
+        "id": "polymer_diversity",
+        "weight": 0.9,
+        "credit": 1.0,
+        "distinct_levels": 94
+      },
+      {
+        "id": "replicates",
+        "weight": 1.0,
+        "credit": 1.0,
+        "replicate_groups": 116
+      }
+    ]
+  }
+}

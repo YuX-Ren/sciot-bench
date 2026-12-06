@@ -1,0 +1,148 @@
+{
+  "task_id": "SCIOT-R01",
+  "hardware": {
+    "robot": "OT-2",
+    "pipettes": [
+      "p20_single_gen2",
+      "p300_single_gen2"
+    ],
+    "pipette_mounts": {
+      "left": "p20_single_gen2",
+      "right": "p300_single_gen2"
+    },
+    "modules": [],
+    "slots": {
+      "1": {
+        "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
+        "role": "source"
+      },
+      "2": {
+        "load_name": "nest_12_reservoir_15ml",
+        "role": "reagents"
+      },
+      "3": {
+        "load_name": "corning_96_wellplate_360ul_flat",
+        "role": "assay_reader"
+      },
+      "4": {
+        "load_name": "opentrons_96_tiprack_20ul",
+        "role": "tiprack"
+      },
+      "5": {
+        "load_name": "opentrons_96_tiprack_300ul",
+        "role": "tiprack"
+      },
+      "6": {
+        "load_name": "corning_96_wellplate_360ul_flat",
+        "role": "assay_reader"
+      },
+      "8": {
+        "load_name": "opentrons_96_tiprack_300ul",
+        "role": "tiprack"
+      }
+    }
+  },
+  "reader": {
+    "allowed_slots": [
+      "3",
+      "6"
+    ],
+    "channels": [
+      "rate_405_au_min",
+      "abs_562_nm",
+      "abs_595_nm"
+    ],
+    "default_channels": [
+      "rate_405_au_min"
+    ],
+    "read_volume_range_ul": [
+      180.0,
+      220.0
+    ],
+    "reference_volume_ul": 200.0
+  },
+  "budgets": {
+    "max_rounds": 5,
+    "max_tips": 288,
+    "max_repair_turns": 6
+  },
+  "initial_stocks": [
+    {
+      "slot_well": "1:A1",
+      "reagent": "Enzyme_WT",
+      "labeled_concentration": "unknown",
+      "unit": "mg/mL",
+      "volume_ul": 400.0,
+      "dead_volume_ul": 20.0,
+      "matrix_label": "50 mM Tris-HCl pH 8.0, 5.0 mM DTT"
+    },
+    {
+      "slot_well": "1:A2",
+      "reagent": "Enzyme_Mut",
+      "labeled_concentration": "unknown",
+      "unit": "mg/mL",
+      "volume_ul": 400.0,
+      "dead_volume_ul": 20.0,
+      "matrix_label": "50 mM Tris-HCl pH 8.0"
+    },
+    {
+      "slot_well": "1:B1",
+      "reagent": "BSA_Standard",
+      "labeled_concentration": 2.0,
+      "unit": "mg/mL",
+      "volume_ul": 600.0,
+      "dead_volume_ul": 25.0,
+      "matrix_label": "50 mM Tris-HCl pH 8.0"
+    },
+    {
+      "slot_well": "1:B2",
+      "reagent": "Storage_Buffer_DTT",
+      "labeled_concentration": 1.0,
+      "unit": "X",
+      "volume_ul": 1200.0,
+      "dead_volume_ul": 40.0,
+      "matrix_label": "50 mM Tris-HCl pH 8.0, 5.0 mM DTT"
+    },
+    {
+      "slot_well": "1:B3",
+      "reagent": "Storage_Buffer_Tris",
+      "labeled_concentration": 1.0,
+      "unit": "X",
+      "volume_ul": 1200.0,
+      "dead_volume_ul": 40.0,
+      "matrix_label": "50 mM Tris-HCl pH 8.0"
+    },
+    {
+      "slot_well": "2:A1",
+      "reagent": "BCA_Working_Reagent",
+      "labeled_concentration": 1.0,
+      "unit": "X",
+      "volume_ul": 10000.0,
+      "dead_volume_ul": 400.0
+    },
+    {
+      "slot_well": "2:A2",
+      "reagent": "Bradford_Coomassie_Reagent",
+      "labeled_concentration": 1.0,
+      "unit": "X",
+      "volume_ul": 10000.0,
+      "dead_volume_ul": 400.0
+    },
+    {
+      "slot_well": "2:A3",
+      "reagent": "pNPP_Substrate_10mM",
+      "labeled_concentration": 10.0,
+      "unit": "mM",
+      "volume_ul": 10000.0,
+      "dead_volume_ul": 400.0
+    },
+    {
+      "slot_well": "2:A4",
+      "reagent": "Assay_Buffer_Tris_pH8",
+      "labeled_concentration": 1.0,
+      "unit": "X",
+      "volume_ul": 12000.0,
+      "dead_volume_ul": 400.0
+    }
+  ]
+}
