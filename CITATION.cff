@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "SciOT-Bench: Sim-and-Real Multi-Round Opentrons Wet-Lab Benchmark"
+message: "If you use SciOT-Bench or its LabscriptAI OT execution and verification layer, please cite both this repository and the LabscriptAI preprint below."
+type: software
+version: "0.4.0"
+repository-code: "https://github.com/YuX-Ren/sciot-bench"
+license: MIT
+authors:
+  - name: "SciOT-Bench Contributors"
+references:
+  - type: article
+    title: "Autonomous Liquid-handling Robotics Scripting for Accessible and Responsible Protein Engineering"
+    authors:
+      - family-names: "Gao"
+        given-names: "Yuan"
+    journal: "bioRxiv"
+    year: 2025
+    doi: "10.1101/2025.09.30.679666"
+    url: "https://github.com/KRATSZ/labscriptai-ot"

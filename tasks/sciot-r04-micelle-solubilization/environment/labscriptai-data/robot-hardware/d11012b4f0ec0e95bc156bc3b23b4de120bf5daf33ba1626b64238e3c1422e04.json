@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "authoring_context": {
+    "source": "saved_robot_snapshot",
+    "observed_at": "2026-01-01T00:00:00.000Z",
+    "robot_ip": "http://127.0.0.1:31950",
+    "robot_type": "OT-2",
+    "robot_serial": "OT2-SCIOT-BENCH",
+    "software": {
+      "system_version": "8.8.2",
+      "api_version": "2.19",
+      "firmware_version": "v2"
+    },
+    "pipettes": [
+      {
+        "mount": "right",
+        "protocol_load_name": "p300_single_gen2",
+        "reported_name": "p300_single_gen2",
+        "model": "p300_single_gen2_v2.0",
+        "serial": "OT2-RIGHT-SIM"
+      }
+    ],
+    "grippers": [],
+    "modules": [],
+    "modules_checked": true,
+    "deck": {
+      "deck_type": "ot2_standard",
+      "fixtures_checked": true,
+      "fixtures": []
+    },
+    "hardware_questions": [],
+    "not_observable": [
+      "ordinary_labware_load_names_and_positions",
+      "remaining_clean_tips",
+      "liquid_identity_and_volume",
+      "unreported_passive_modules_and_adapters"
+    ],
+    "live_state_checked": false,
+    "motion_performed": false,
+    "refresh_before_run": true
+  }
+}

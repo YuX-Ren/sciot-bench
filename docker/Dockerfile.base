@@ -3,18 +3,36 @@ FROM python:3.12-slim
 ENV DEBIAN_FRONTEND=noninteractive \
     PIP_NO_CACHE_DIR=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    OPENTRONS_PLUGIN_ROOT=/opt/labscriptai-ot \
+    OPENTRONS_PROTOCOL_LIBRARY_PATH=/opt/labscriptai-ot/bundled-library \
+    OPENTRONS_PYTHON=/usr/local/bin/python3 \
+    OPENTRONS_OT2_PYTHON=/usr/local/bin/python3 \
+    PLUGIN_DATA=/var/lib/labscriptai-plugin-data \
+    OPENTRONS_PLUGIN_DATA=/var/lib/labscriptai-plugin-data \
+    OPENTRONS_CONNECTION_FILE=/var/lib/labscriptai-plugin-data/robot-connection.json
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     bash \
     ca-certificates \
     curl \
+    git \
     jq \
     nodejs \
     npm \
     ripgrep \
     && npm install -g @openai/codex \
     && codex --version \
+    && git clone --branch v0.1.5 --depth 1 https://github.com/KRATSZ/labscriptai-ot.git /opt/labscriptai-ot \
+    && rm -rf /opt/labscriptai-ot/.git \
+    && cd /opt/labscriptai-ot/servers/opentrons-mcp \
+    && npm ci --omit=dev --no-audit --no-fund \
+    && mkdir -p /opt/labscriptai-ot/skills-bench /var/lib/labscriptai-plugin-data \
+    && cp -R /opt/labscriptai-ot/skills/opentrons-protocol-author /opt/labscriptai-ot/skills-bench/ \
+    && cp -R /opt/labscriptai-ot/skills/opentrons-protocol-verify /opt/labscriptai-ot/skills-bench/ \
+    && cp -R /opt/labscriptai-ot/skills/opentrons-simulation-repair /opt/labscriptai-ot/skills-bench/ \
+    && cp -R /opt/labscriptai-ot/skills/opentrons-protocol-library /opt/labscriptai-ot/skills-bench/ \
+    && chmod -R 777 /var/lib/labscriptai-plugin-data \
     && npm cache clean --force \
     && rm -rf /var/lib/apt/lists/*
 
@@ -28,6 +46,8 @@ COPY docker/pyproject-container.toml /opt/sciot-runtime/pyproject.toml
 COPY sciot_bench /opt/sciot-runtime/sciot_bench
 
 RUN pip install --no-cache-dir --no-deps /opt/sciot-runtime \
+    && python3 /opt/labscriptai-ot/servers/opentrons-mcp/scripts/local_simulation.py doctor \
+    && node -e 'import("/opt/labscriptai-ot/servers/opentrons-mcp/lib/health-check.js").then(m => { if (!m.MCP_RUNTIME_CAPABILITIES) process.exit(1); })' \
     && mkdir -p /app /artifacts /logs/verifier
 
 WORKDIR /app

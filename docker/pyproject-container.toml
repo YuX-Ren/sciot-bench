@@ -3,17 +3,17 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sciot-harbor-runtime"
+name = "sciot-lab-runtime"
 version = "0.4.0"
-description = "Sterile Harbor container runtime for SciOT-Bench (zero task secrets)"
+description = "Sterile container runtime for SciOT-Bench (zero task secrets)"
 requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
-lab-cli = "sciot_bench.harbor_lab.cli_client:main"
-sciot-lab-server = "sciot_bench.harbor_lab.server:serve_main"
-sciot-lab-collect = "sciot_bench.harbor_lab.server:collect_main"
-sciot-verify = "sciot_bench.harbor_lab.verifier_eval:verify_main"
+lab-cli = "sciot_bench.lab.cli_client:main"
+sciot-lab-server = "sciot_bench.lab.server:serve_main"
+sciot-lab-collect = "sciot_bench.lab.server:collect_main"
+sciot-verify = "sciot_bench.lab.verifier_eval:verify_main"
 
 [tool.setuptools.packages.find]
 where = ["."]

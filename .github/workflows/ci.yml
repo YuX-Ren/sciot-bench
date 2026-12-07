@@ -13,5 +13,5 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install .
       - run: python -m unittest discover -s tests -v
-      - run: python scripts/run_harbor_audits.py
-      - run: python scripts/run_real_anchor_ablations.py
+      - run: python scripts/run_baselines.py
+      - run: python scripts/run_ablations.py

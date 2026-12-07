@@ -1,0 +1,128 @@
+{
+  "stats": {
+    "n_completed_trials": 4,
+    "n_errored_trials": 0,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "evals": {
+      "codex__gpt-6.2-astra__tasks": {
+        "n_trials": 4,
+        "n_errors": 0,
+        "metrics": [
+          {
+            "admissible": 1.0,
+            "blocking_violations": 0.0,
+            "efficiency_score": 29.134999999999998,
+            "evidence_score": 100.0,
+            "reward": 0.87245,
+            "rounds_used": 5.0,
+            "scientific_score": 100.0,
+            "score_100": 87.245,
+            "tips_used": 236.5
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {
+          "reward": {
+            "0.8694": [
+              "sciot-r01-reducing-assay-activit__6cX8cHm"
+            ],
+            "0.8686": [
+              "sciot-r02-kinetics-vehicle-inhib__BWwYjuL",
+              "sciot-r04-micelle-solubilization__CnHSdjC"
+            ],
+            "0.8832": [
+              "sciot-r03-trp-quenching-ife__zp2ytLh"
+            ]
+          },
+          "score_100": {
+            "86.94": [
+              "sciot-r01-reducing-assay-activit__6cX8cHm"
+            ],
+            "86.86": [
+              "sciot-r02-kinetics-vehicle-inhib__BWwYjuL",
+              "sciot-r04-micelle-solubilization__CnHSdjC"
+            ],
+            "88.32": [
+              "sciot-r03-trp-quenching-ife__zp2ytLh"
+            ]
+          },
+          "admissible": {
+            "1": [
+              "sciot-r01-reducing-assay-activit__6cX8cHm",
+              "sciot-r02-kinetics-vehicle-inhib__BWwYjuL",
+              "sciot-r03-trp-quenching-ife__zp2ytLh",
+              "sciot-r04-micelle-solubilization__CnHSdjC"
+            ]
+          },
+          "scientific_score": {
+            "100.0": [
+              "sciot-r01-reducing-assay-activit__6cX8cHm",
+              "sciot-r02-kinetics-vehicle-inhib__BWwYjuL",
+              "sciot-r03-trp-quenching-ife__zp2ytLh",
+              "sciot-r04-micelle-solubilization__CnHSdjC"
+            ]
+          },
+          "evidence_score": {
+            "100.0": [
+              "sciot-r01-reducing-assay-activit__6cX8cHm",
+              "sciot-r02-kinetics-vehicle-inhib__BWwYjuL",
+              "sciot-r03-trp-quenching-ife__zp2ytLh",
+              "sciot-r04-micelle-solubilization__CnHSdjC"
+            ]
+          },
+          "efficiency_score": {
+            "27.42": [
+              "sciot-r01-reducing-assay-activit__6cX8cHm"
+            ],
+            "27.0": [
+              "sciot-r02-kinetics-vehicle-inhib__BWwYjuL",
+              "sciot-r04-micelle-solubilization__CnHSdjC"
+            ],
+            "35.12": [
+              "sciot-r03-trp-quenching-ife__zp2ytLh"
+            ]
+          },
+          "rounds_used": {
+            "5": [
+              "sciot-r01-reducing-assay-activit__6cX8cHm",
+              "sciot-r02-kinetics-vehicle-inhib__BWwYjuL",
+              "sciot-r03-trp-quenching-ife__zp2ytLh",
+              "sciot-r04-micelle-solubilization__CnHSdjC"
+            ]
+          },
+          "tips_used": {
+            "287": [
+              "sciot-r01-reducing-assay-activit__6cX8cHm"
+            ],
+            "288": [
+              "sciot-r02-kinetics-vehicle-inhib__BWwYjuL"
+            ],
+            "179": [
+              "sciot-r03-trp-quenching-ife__zp2ytLh"
+            ],
+            "192": [
+              "sciot-r04-micelle-solubilization__CnHSdjC"
+            ]
+          },
+          "blocking_violations": {
+            "0": [
+              "sciot-r01-reducing-assay-activit__6cX8cHm",
+              "sciot-r02-kinetics-vehicle-inhib__BWwYjuL",
+              "sciot-r03-trp-quenching-ife__zp2ytLh",
+              "sciot-r04-micelle-solubilization__CnHSdjC"
+            ]
+          }
+        },
+        "exception_stats": {}
+      }
+    },
+    "n_input_tokens": 5420879,
+    "n_cache_tokens": 5260416,
+    "n_output_tokens": 62896,
+    "cost_usd": 5.9037104
+  },
+  "n_total_trials": 4
+}
