@@ -4,11 +4,11 @@
     "robot": "OT-2",
     "pipettes": [
       "p20_single_gen2",
-      "p300_single_gen2"
+      "p300_multi_gen2"
     ],
     "pipette_mounts": {
       "left": "p20_single_gen2",
-      "right": "p300_single_gen2"
+      "right": "p300_multi_gen2"
     },
     "modules": [],
     "slots": {
@@ -29,10 +29,6 @@
         "role": "tiprack"
       },
       "10": {
-        "load_name": "opentrons_96_tiprack_300ul",
-        "role": "tiprack"
-      },
-      "11": {
         "load_name": "opentrons_96_tiprack_300ul",
         "role": "tiprack"
       }
@@ -58,32 +54,32 @@
   },
   "budgets": {
     "max_rounds": 5,
-    "max_tips": 288,
+    "max_tips": 192,
     "max_repair_turns": 6
   },
   "initial_stocks": [
     {
       "slot_well": "1:A1",
       "reagent": "Esterase_Stock",
-      "labeled_concentration": 5.0,
+      "labeled_concentration": 2.5,
       "unit": "uM",
-      "volume_ul": 4000.0,
-      "dead_volume_ul": 150.0
+      "volume_ul": 5000.0,
+      "dead_volume_ul": 300.0
     },
     {
       "slot_well": "1:A2",
       "reagent": "Substrate_pNPA",
       "labeled_concentration": 4000.0,
       "unit": "uM",
-      "volume_ul": 9000.0,
+      "volume_ul": 8000.0,
       "dead_volume_ul": 300.0
     },
     {
       "slot_well": "1:A3",
       "reagent": "Inhibitor_Stock",
-      "labeled_concentration": 1000.0,
+      "labeled_concentration": 2000.0,
       "unit": "uM",
-      "volume_ul": 4000.0,
+      "volume_ul": 1500.0,
       "dead_volume_ul": 150.0,
       "matrix_label": "100% anhydrous DMSO"
     },
@@ -92,7 +88,7 @@
       "reagent": "DMSO_Solvent",
       "labeled_concentration": 100.0,
       "unit": "pct",
-      "volume_ul": 5000.0,
+      "volume_ul": 3500.0,
       "dead_volume_ul": 150.0,
       "matrix_label": "100% anhydrous DMSO"
     },
@@ -101,7 +97,7 @@
       "reagent": "Tris_Buffer_pH8_2",
       "labeled_concentration": 1.0,
       "unit": "X",
-      "volume_ul": 14000.0,
+      "volume_ul": 14500.0,
       "dead_volume_ul": 400.0
     }
   ]

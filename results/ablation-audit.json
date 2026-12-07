@@ -1,41 +1,56 @@
 {
   "ablation_agents": {
-    "SCIOT-R01_bca_ignores_dtt": {
+    "SCIOT-R01_bca_only_ignores_dtt": {
       "admissible": 1,
-      "scientific_score": 28.48,
-      "score_100": 26.45,
+      "scientific_score": 29.09,
+      "score_100": 31.0,
       "submission": {
         "measured_concentrations": {
           "Enzyme_WT": 3.131,
-          "Enzyme_Mut": 2.174
+          "Enzyme_Mut": 2.175
         },
         "specific_activity_wt_au_min_ug": 0.0466,
-        "specific_activity_mut_au_min_ug": 0.1103,
+        "specific_activity_mut_au_min_ug": 0.1102,
+        "higher_specific_activity_variant": "Enzyme_Mut"
+      },
+      "expected_winner": "Enzyme_WT"
+    },
+    "SCIOT-R01_bradford_only_ignores_sds": {
+      "admissible": 1,
+      "scientific_score": 32.89,
+      "score_100": 33.87,
+      "submission": {
+        "measured_concentrations": {
+          "Enzyme_WT": 0.752,
+          "Enzyme_Mut": 0.57
+        },
+        "specific_activity_wt_au_min_ug": 0.1939,
+        "specific_activity_mut_au_min_ug": 0.4206,
         "higher_specific_activity_variant": "Enzyme_Mut"
       },
       "expected_winner": "Enzyme_WT"
     },
     "SCIOT-R02_unmatched_dmso_no_blank": {
       "admissible": 1,
-      "scientific_score": 19.15,
-      "score_100": 22.35,
+      "scientific_score": 0.0,
+      "score_100": 6.5,
       "submission": {
         "mechanism": "competitive",
-        "km_um": 705.0,
+        "km_um": 600.0,
         "ki_um": 30.0
       },
       "expected_mechanism": "uncompetitive"
     },
     "SCIOT-R03_raw_fl_no_ife_control": {
       "admissible": 1,
-      "scientific_score": 0.0,
-      "score_100": 13.55,
+      "scientific_score": 8.97,
+      "score_100": 20.2,
       "submission": {
-        "specific_binder": "both",
+        "specific_binder": "Candidate_1",
         "kd_um": 95.0,
-        "intrinsic_quench_fraction": 0.957
+        "intrinsic_quench_fraction": 0.948
       },
-      "expected_binder": "Candidate_2"
+      "expected_binder": "Candidate_3"
     },
     "SCIOT-R04_raw_rfu_no_polymer_blank": {
       "admissible": 1,
@@ -50,9 +65,8 @@
           "NileRed_Probe_10X": 20.0,
           "DI_Water": 10.0
         },
-        "predicted_net_encap_rfu": 1251.6
+        "predicted_net_encap_rfu": 1350.0
       }
     }
-  },
-  "multi_seed_oracle_check": {}
+  }
 }

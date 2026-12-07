@@ -2,7 +2,8 @@
 
 Computes instrument signals strictly from the exact per-well chemical volumes (`components_ul`)
 tracked by `OpentronsStateTracker`, incorporating realistic wet-lab CV (5.5%-6.0%), well-bottom
-optical scatter, round-level lamp/temperature drift, Beer-Lambert saturation, and reagent interference.
+optical scatter, round-level lamp/temperature drift, Beer-Lambert saturation, reagent matrix
+interference, cross-round reaction aging, and viscous fluid mixing stratification.
 """
 
 from __future__ import annotations
@@ -137,10 +138,16 @@ def simulate_plate_readout(
         if tot <= 1e-6:
             continue
         comps = w.get("components_ul") or {}
+        age_rounds = int(w.get("age_rounds", 0))
+        mix_events = int(w.get("mix_events", 0))
         path_scale = max(0.25, min(1.8, tot / ref_vol))
         if tot < float(vol_min) - 1e-6 or tot > float(vol_max) + 1e-6:
             volume_warnings.append(
                 f"{read_slot}:{well_name} volume {tot:.1f} uL outside recommended reader optical window [{vol_min:.0f}, {vol_max:.0f}] uL"
+            )
+        if age_rounds > 0:
+            volume_warnings.append(
+                f"{read_slot}:{well_name} was reacted/read {age_rounds} round(s) earlier; signal reflects substrate/dye aging"
             )
 
         tag_base = [task_id, seed, round_index, read_slot, well_name]
@@ -148,19 +155,28 @@ def simulate_plate_readout(
         row: Dict[str, Any] = {"well": well_name, "volume_ul": round(tot, 2)}
 
         if model == "reducing_protein_and_activity":
-            # SCIOT-R01: BCA (562 nm, interfered by DTT!), Bradford (595 nm, DTT-tolerant),
-            # and pNPP catalytic hydrolysis initial rate (405 nm, AU/min).
+            # SCIOT-R01: Bidirectional matrix interference:
+            # - BCA (562 nm): DTT reduces Cu2+ -> false-high signal; tolerates 0.25% SDS cleanly.
+            # - Bradford (595 nm): tolerates 5 mM DTT cleanly; SDS (>0.012% in-well) quenches Coomassie-protein complex!
+            # - pNPP catalytic hydrolysis initial rate (405 nm, AU/min).
             wt_r = str(params.get("wt_reagent", "Enzyme_WT"))
             mut_r = str(params.get("mut_reagent", "Enzyme_Mut"))
             protein_reagents = params.get("protein_reagents") or [wt_r, mut_r, "BSA_Standard"]
             dtt_stocks = params.get("dtt_5mm_stocks") or [wt_r, "Storage_Buffer_DTT"]
+            sds_stocks = params.get("sds_025pct_stocks") or []
+
             c_prot = sum(_conc_in_well(comps, tot, r, reagents_cfg) for r in protein_reagents)
             c_dtt_mm = sum((float(comps.get(r, 0.0)) / tot) * 5.0 for r in dtt_stocks)
+            c_sds_pct = sum((float(comps.get(r, 0.0)) / tot) * 0.25 for r in sds_stocks)
 
             bca_frac = float(comps.get("BCA_Working_Reagent", 0.0)) / tot
             bca_f = min(1.0, bca_frac / 0.60) if bca_frac > 1e-4 else 0.0
             bca_round_off = det_normal([*round_tag, "bca_off"], 0.010)
-            a562_raw = 0.042 + bca_round_off + (0.075 + 9.6 * c_prot + 4.4 * c_dtt_mm) * bca_f * path_scale
+            a562_raw = (
+                0.042
+                + bca_round_off
+                + (0.075 + 9.6 * c_prot + 4.4 * c_dtt_mm + 0.04 * c_sds_pct + 0.16 * age_rounds) * bca_f * path_scale
+            )
             a562_sat = 2.45 * math.tanh(max(0.005, a562_raw) / 2.45)
             row["abs_562_nm"] = round(
                 max(0.008, a562_sat + det_normal([*tag_base, "a562"], 0.010 + 0.055 * a562_sat)), 4
@@ -169,9 +185,17 @@ def simulate_plate_readout(
             brad_frac = float(comps.get("Bradford_Coomassie_Reagent", 0.0)) / tot
             brad_f = min(1.0, brad_frac / 0.60) if brad_frac > 1e-4 else 0.0
             brad_round_off = det_normal([*round_tag, "brad_off"], 0.015)
-            net_595 = 1.55 * math.tanh(c_prot / 0.145) * brad_f * path_scale
+            sds_quench = 1.0 / (1.0 + (c_sds_pct / 0.011) ** 2)
+            brad_age = 0.76 ** age_rounds if age_rounds > 0 else 1.0
+            net_595 = 1.55 * math.tanh(c_prot / 0.145) * sds_quench * brad_age * brad_f * path_scale
             net_595_noisy = net_595 * (1.0 + det_normal([*tag_base, "brad_cv"], 0.055))
-            a595_raw = 0.038 + (0.425 + brad_round_off + 0.0012 * c_dtt_mm) * brad_f * path_scale + net_595_noisy
+            a595_raw = (
+                0.038
+                + (0.425 + brad_round_off + 0.0012 * c_dtt_mm - 0.55 * min(0.12, c_sds_pct) + 0.05 * age_rounds)
+                * brad_f
+                * path_scale
+                + net_595_noisy
+            )
             a595_sat = 2.30 * math.tanh(max(0.008, a595_raw) / 2.30)
             row["abs_595_nm"] = round(max(0.010, a595_sat + det_normal([*tag_base, "a595"], 0.009)), 4)
 
@@ -181,9 +205,10 @@ def simulate_plate_readout(
             ug_mut = float(comps.get(mut_r, 0.0)) * float((reagents_cfg.get(mut_r) or {}).get("stock_conc", 0.0))
             sa_wt = float(params.get("sa_wt_au_min_ug", 0.220))
             sa_mut = float(params.get("sa_mut_au_min_ug", 0.145))
-            v_enz = (sa_wt * ug_wt + sa_mut * ug_mut) * mm_sub * (200.0 / tot)
+            kin_age = 0.24 ** age_rounds if age_rounds > 0 else 1.0
+            v_enz = (sa_wt * ug_wt + sa_mut * ug_mut) * mm_sub * (200.0 / tot) * kin_age
             v_enz_eff = 1.95 * math.tanh(v_enz / 1.95)
-            v_bg = 0.0068 * c_pnpp
+            v_bg = 0.0068 * c_pnpp * (0.55 ** age_rounds if age_rounds > 0 else 1.0)
             temp_gain = max(0.88, min(1.12, 1.0 + det_normal([*round_tag, "temp_gain"], 0.025)))
             rate_true = (v_enz_eff + v_bg) * path_scale * temp_gain
             rate_noisy = max(0.0, rate_true + det_normal([*tag_base, "r405"], 0.007 + 0.058 * rate_true))
@@ -197,7 +222,7 @@ def simulate_plate_readout(
             c_i = _conc_in_well(comps, tot, inh_r, reagents_cfg)
             f_dmso = (float(comps.get(inh_r, 0.0)) + float(comps.get("DMSO_Solvent", 0.0))) / tot
             km = float(params.get("km_um", 220.0))
-            ki = float(params.get("ki_um", 45.0))
+            ki = float(params.get("ki_um", 6.5))
             kcat = float(params.get("kcat_per_um", 64.0))
             k_bg = float(params.get("k_bg", 0.020))
             mech = str(params.get("mechanism", "uncompetitive"))
@@ -207,11 +232,12 @@ def simulate_plate_readout(
             precip = max(0.0, c_i - (180.0 + 2500.0 * f_dmso))
             c_i_soluble = c_i - 0.85 * precip
 
-            v_bg = k_bg * c_s
+            kin_age = 0.20 ** age_rounds if age_rounds > 0 else 1.0
+            v_bg = k_bg * c_s * (0.50 ** age_rounds if age_rounds > 0 else 1.0)
             if c_e <= 1e-9 or c_s <= 1e-9:
                 v_cat = 0.0
             else:
-                vmax = kcat * c_e * dmso_activity
+                vmax = kcat * c_e * dmso_activity * kin_age
                 if mech == "competitive":
                     v_cat = vmax * c_s / (km_eff * (1.0 + c_i_soluble / ki) + c_s)
                 elif mech == "noncompetitive":
@@ -226,17 +252,25 @@ def simulate_plate_readout(
             row["abs_600_nm"] = round(max(0.008, a600 + det_normal([*tag_base, "a600"], 0.006)), 4)
 
         elif model == "trp_quenching_ife":
-            # SCIOT-R03: BSA intrinsic Trp fluorescence screening with Candidate_1 (pure IFE false positive)
-            # and Candidate_2 (true 1:1 binder + mild IFE)
+            # SCIOT-R03: BSA intrinsic Trp fluorescence screening across candidate ligands:
+            # - Candidate_1: strong UV absorber causing pure inner-filter attenuation (0 true binding)
+            # - Candidate_2: inert non-binder with weak UV absorbance (when binder_reagent == Candidate_3)
+            # - binder_reagent (default Candidate_3, fallback Candidate_2): true 1:1 binder with tight Kd + mild UV absorbance
+            binder_r = str(params.get("binder_reagent", "Candidate_3"))
+            ife_decoy_r = str(params.get("ife_decoy_reagent", "Candidate_1"))
+            inert_r = str(params.get("inert_reagent", "Candidate_2"))
+
             c_bsa = _conc_in_well(comps, tot, "Target_BSA", reagents_cfg)
             c_trp = _conc_in_well(comps, tot, "Free_L_Trp", reagents_cfg)
-            c_c1 = _conc_in_well(comps, tot, "Candidate_1", reagents_cfg)
-            c_c2 = _conc_in_well(comps, tot, "Candidate_2", reagents_cfg)
-            kd2 = float(params.get("kd_cand2_um", 42.0))
-            q2 = float(params.get("quench_cand2", 0.68))
+            c_decoy = _conc_in_well(comps, tot, ife_decoy_r, reagents_cfg)
+            c_binder = _conc_in_well(comps, tot, binder_r, reagents_cfg)
+            c_inert = _conc_in_well(comps, tot, inert_r, reagents_cfg) if inert_r != binder_r else 0.0
 
-            da_280 = (0.021 * c_bsa + 0.0056 * c_trp + 0.0042 * c_c1 + 0.00085 * c_c2) * path_scale
-            da_340 = (0.0014 * c_c1 + 0.00020 * c_c2) * path_scale
+            kd_true = float(params.get("kd_binder_um", params.get("kd_cand2_um", 4.5)))
+            q_true = float(params.get("quench_binder", params.get("quench_cand2", 0.72)))
+
+            da_280 = (0.032 * c_bsa + 0.0056 * c_trp + 0.0045 * c_decoy + 0.0009 * c_binder + 0.00015 * c_inert) * path_scale
+            da_340 = (0.0015 * c_decoy + 0.00022 * c_binder + 0.00004 * c_inert) * path_scale
             a280_sat = 2.45 * math.tanh((0.038 + da_280) / 2.45)
             a340_sat = 2.45 * math.tanh((0.032 + da_340) / 2.45)
             row["abs_280_nm"] = round(
@@ -248,21 +282,25 @@ def simulate_plate_readout(
             row["abs_600_nm"] = round(max(0.006, 0.035 * path_scale + det_normal([*tag_base, "a600"], 0.005)), 4)
 
             if c_bsa > 1e-9:
-                b_term = c_bsa + c_c2 + kd2
-                c_hg = 0.5 * (b_term - math.sqrt(max(0.0, b_term * b_term - 4.0 * c_bsa * c_c2)))
-                f_bsa = 240.0 * c_bsa * (1.0 - q2 * (c_hg / c_bsa))
+                b_term = c_bsa + c_binder + kd_true
+                c_hg = 0.5 * (b_term - math.sqrt(max(0.0, b_term * b_term - 4.0 * c_bsa * c_binder)))
+                f_bsa = 420.0 * c_bsa * (1.0 - q_true * (c_hg / c_bsa))
             else:
                 f_bsa = 0.0
             f_trp = 115.0 * c_trp
             ife_atten = 10.0 ** (-0.5 * (da_280 + da_340))
+            fl_age = 0.82 ** age_rounds if age_rounds > 0 else 1.0
+            fl_cv = 0.11 if age_rounds > 0 else 0.055
             lamp_gain = max(0.90, min(1.10, 1.0 + det_normal([*round_tag, "lamp"], 0.030)))
-            f_true = (18.0 + (f_bsa + f_trp) * path_scale * ife_atten) * lamp_gain
-            f_noisy = max(2.0, f_true + det_normal([*tag_base, "fl280"], 10.0 + 0.055 * f_true))
+            f_true = (18.0 + (f_bsa + f_trp) * fl_age * path_scale * ife_atten) * lamp_gain
+            f_noisy = max(2.0, f_true + det_normal([*tag_base, "fl280"], 10.0 + fl_cv * f_true))
             row["fl_280_340_rfu"] = round(f_noisy, 2)
 
         elif model == "micelle_nilered_formulation":
-            # SCIOT-R04: Polymer-surfactant mixed micelle Nile Red solubilization with ethanol solvatochromism
-            # and high-salt cloud-point phase separation
+            # SCIOT-R04: Polymer-surfactant mixed micelle Nile Red solubilization with:
+            # - Ethanol solvatochromic false background peak + micelle disruption
+            # - High-salt cloud-point phase separation
+            # - High-viscosity Polymer_P unmixed stratification penalty when mix_events < 2
             scale = 200.0 / tot
             vp = float(comps.get("Polymer_P", 0.0)) * scale
             vs = float(comps.get("Surfactant_S", 0.0)) * scale
@@ -271,9 +309,25 @@ def simulate_plate_readout(
             vprobe = float(comps.get("NileRed_Probe_10X", 0.0)) * scale
 
             truth = micelle_nilered_truth(vp, vs, vn, ve, vprobe, params)
+            if vp >= 10.0 and bool(params.get("require_viscous_mixing", True)):
+                if mix_events == 0:
+                    mix_eff, rfu_cv = 0.68, 0.220
+                elif mix_events == 1:
+                    mix_eff, rfu_cv = 0.86, 0.120
+                else:
+                    mix_eff, rfu_cv = 1.00, 0.060
+            else:
+                mix_eff, rfu_cv = 1.00, 0.060
+
+            age_eff = 0.80 ** age_rounds if age_rounds > 0 else 1.0
+            if age_rounds > 0:
+                rfu_cv = max(rfu_cv, 0.130)
+
+            turb_scatter = 160.0 * max(0.0, truth["turbidity_600"] - 0.08)
+            eff_total_rfu = (truth["bg_rfu"] + truth["net_encap_rfu"] * mix_eff + turb_scatter) * age_eff
             lamp_gain = max(0.90, min(1.10, 1.0 + det_normal([*round_tag, "nr_lamp"], 0.030)))
-            rfu_true = truth["total_clean_rfu"] * path_scale * lamp_gain
-            rfu_noisy = max(2.0, rfu_true + det_normal([*tag_base, "nr_rfu"], 12.0 + 0.060 * rfu_true))
+            rfu_true = eff_total_rfu * path_scale * lamp_gain
+            rfu_noisy = max(2.0, rfu_true + det_normal([*tag_base, "nr_rfu"], 12.0 + rfu_cv * rfu_true))
             a600_true = truth["turbidity_600"] * path_scale
             a600_noisy = max(0.008, a600_true + det_normal([*tag_base, "nr_600"], 0.008 + 0.030 * a600_true))
             row["fl_550_635_rfu"] = round(rfu_noisy, 2)

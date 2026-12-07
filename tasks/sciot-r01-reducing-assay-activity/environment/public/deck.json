@@ -72,7 +72,7 @@
       "reagent": "Enzyme_WT",
       "labeled_concentration": "unknown",
       "unit": "mg/mL",
-      "volume_ul": 400.0,
+      "volume_ul": 110.0,
       "dead_volume_ul": 20.0,
       "matrix_label": "50 mM Tris-HCl pH 8.0, 5.0 mM DTT"
     },
@@ -81,16 +81,16 @@
       "reagent": "Enzyme_Mut",
       "labeled_concentration": "unknown",
       "unit": "mg/mL",
-      "volume_ul": 400.0,
+      "volume_ul": 110.0,
       "dead_volume_ul": 20.0,
-      "matrix_label": "50 mM Tris-HCl pH 8.0"
+      "matrix_label": "50 mM Tris-HCl pH 8.0, 0.25% (w/v) SDS"
     },
     {
       "slot_well": "1:B1",
       "reagent": "BSA_Standard",
       "labeled_concentration": 2.0,
       "unit": "mg/mL",
-      "volume_ul": 600.0,
+      "volume_ul": 500.0,
       "dead_volume_ul": 25.0,
       "matrix_label": "50 mM Tris-HCl pH 8.0"
     },
@@ -99,18 +99,18 @@
       "reagent": "Storage_Buffer_DTT",
       "labeled_concentration": 1.0,
       "unit": "X",
-      "volume_ul": 1200.0,
+      "volume_ul": 1000.0,
       "dead_volume_ul": 40.0,
       "matrix_label": "50 mM Tris-HCl pH 8.0, 5.0 mM DTT"
     },
     {
       "slot_well": "1:B3",
-      "reagent": "Storage_Buffer_Tris",
+      "reagent": "Storage_Buffer_SDS",
       "labeled_concentration": 1.0,
       "unit": "X",
-      "volume_ul": 1200.0,
+      "volume_ul": 1000.0,
       "dead_volume_ul": 40.0,
-      "matrix_label": "50 mM Tris-HCl pH 8.0"
+      "matrix_label": "50 mM Tris-HCl pH 8.0, 0.25% (w/v) SDS"
     },
     {
       "slot_well": "2:A1",

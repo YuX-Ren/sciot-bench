@@ -10,32 +10,32 @@
       }
     },
     "constant_midpoint": {
-      "mean_score_100": 8.2,
+      "mean_score_100": 7.07,
       "per_task_score_100": {
-        "SCIOT-R01": 17.2,
-        "SCIOT-R02": 0.98,
-        "SCIOT-R03": 12.03,
+        "SCIOT-R01": 15.97,
+        "SCIOT-R02": 1.02,
+        "SCIOT-R03": 8.71,
         "SCIOT-R04": 2.57
       }
     },
     "random_uniform": {
-      "mean_score_100": 20.37,
+      "mean_score_100": 15.75,
       "per_task_score_100": {
-        "SCIOT-R01": 22.61,
-        "SCIOT-R02": 26.01,
-        "SCIOT-R03": 30.28,
+        "SCIOT-R01": 23.95,
+        "SCIOT-R02": 16.57,
+        "SCIOT-R03": 19.9,
         "SCIOT-R04": 2.57
       }
     },
     "textbook_default": {
-      "mean_score_100": 8.56,
+      "mean_score_100": 10.19,
       "per_task_score_100": {
-        "SCIOT-R01": 25.55,
-        "SCIOT-R02": 1.27,
-        "SCIOT-R03": 4.85,
+        "SCIOT-R01": 25.91,
+        "SCIOT-R02": 1.29,
+        "SCIOT-R03": 10.97,
         "SCIOT-R04": 2.57
       }
     }
   },
-  "max_task_score_across_baselines": 30.28
+  "max_task_score_across_baselines": 25.91
 }

@@ -21,4 +21,4 @@ sciot-verify = "sciot_bench.lab.verifier_eval:verify_main"
 where = ["."]
 namespaces = true
 include = ["sciot_bench*"]
-exclude = ["tasks*"]
+exclude = ["tasks*", "labscriptai-ot*"]

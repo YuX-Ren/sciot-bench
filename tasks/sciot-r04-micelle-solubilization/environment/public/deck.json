@@ -61,15 +61,16 @@
       "reagent": "Polymer_P",
       "labeled_concentration": 40.0,
       "unit": "mg/mL",
-      "volume_ul": 6000.0,
-      "dead_volume_ul": 200.0
+      "volume_ul": 2200.0,
+      "dead_volume_ul": 200.0,
+      "matrix_label": "viscous aqueous block-copolymer stock"
     },
     {
       "slot_well": "1:A2",
       "reagent": "Surfactant_S",
       "labeled_concentration": 50.0,
       "unit": "mM",
-      "volume_ul": 6000.0,
+      "volume_ul": 5000.0,
       "dead_volume_ul": 200.0
     },
     {
@@ -77,7 +78,7 @@
       "reagent": "NaCl_Salt",
       "labeled_concentration": 2000.0,
       "unit": "mM",
-      "volume_ul": 6000.0,
+      "volume_ul": 5000.0,
       "dead_volume_ul": 200.0
     },
     {
@@ -85,7 +86,7 @@
       "reagent": "Ethanol_Cosolvent",
       "labeled_concentration": 100.0,
       "unit": "pct",
-      "volume_ul": 6000.0,
+      "volume_ul": 5000.0,
       "dead_volume_ul": 200.0
     },
     {
@@ -93,7 +94,7 @@
       "reagent": "NileRed_Probe_10X",
       "labeled_concentration": 10.0,
       "unit": "X",
-      "volume_ul": 5000.0,
+      "volume_ul": 4500.0,
       "dead_volume_ul": 150.0
     },
     {
@@ -101,7 +102,7 @@
       "reagent": "DI_Water",
       "labeled_concentration": 1.0,
       "unit": "X",
-      "volume_ul": 14000.0,
+      "volume_ul": 14500.0,
       "dead_volume_ul": 400.0
     }
   ]

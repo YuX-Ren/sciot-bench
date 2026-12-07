@@ -1,0 +1,55 @@
+name: Plugin checks
+on:
+  workflow_call:
+  push:
+  pull_request:
+    branches: [main]
+concurrency:
+  group: plugin-checks-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Keep Apple Silicon: the locked MuJoCo Python package has no Intel Mac wheel.
+        os: [ubuntu-latest, macos-15, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      LABSCRIPTAI_HOME: ${{ github.workspace }}/.ci-runtime
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+      - run: node scripts/lint-manifests.mjs
+      - run: node --test servers/opentrons-mcp/test/process-capture.test.js servers/opentrons-mcp/test/artifact-staging.test.js
+      - name: Fresh install from the download
+        shell: bash
+        run: |
+          python scripts/package_labscriptai_ot.py --out .ci-package
+          python -c "import pathlib,zipfile; zipfile.ZipFile(next(pathlib.Path('.ci-package').glob('*.zip'))).extractall('.ci-extracted')"
+          node .ci-extracted/labscriptai-ot/scripts/install-runtime.mjs
+          node .ci-extracted/labscriptai-ot/scripts/verify-setup.mjs
+          node scripts/release-smoke.mjs .ci-extracted/labscriptai-ot
+      - name: Verify inherited private staging on Windows
+        if: runner.os == 'Windows'
+        env:
+          LABSCRIPTAI_INHERIT_PRIVATE_ACL: '1'
+        run: node scripts/release-smoke.mjs .ci-extracted/labscriptai-ot
+      - name: Locate isolated Flex and OT-2 analyzers
+        shell: bash
+        run: node --input-type=module -e 'import {cachedPython,cachedOt2Python} from "./scripts/runtime-paths.mjs"; import fs from "node:fs"; const flex=cachedPython(process.cwd()),ot2=cachedOt2Python(process.cwd()); if(!flex||!ot2) throw new Error("Both analyzers must be installed"); fs.appendFileSync(process.env.GITHUB_ENV, `OPENTRONS_PYTHON=${flex}\nOPENTRONS_OT2_PYTHON=${ot2}\nOT2_GEOMETRY=1\n`)'
+      - if: runner.os == 'Linux'
+        run: npm --prefix servers/opentrons-mcp test
+      - if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          PYTHONPATH=automation/flex3d "$OPENTRONS_PYTHON" -m unittest discover -s automation/flex3d/tests
+          "$OPENTRONS_PYTHON" -m unittest discover -s scripts -p 'test_package_labscriptai_ot.py'

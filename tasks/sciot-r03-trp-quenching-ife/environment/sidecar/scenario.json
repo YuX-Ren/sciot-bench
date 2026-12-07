@@ -4,30 +4,36 @@
   "hardware": {
     "robot": "OT-2",
     "pipettes": [
+      "p20_single_gen2",
       "p300_single_gen2"
     ],
     "pipette_mounts": {
+      "left": "p20_single_gen2",
       "right": "p300_single_gen2"
     },
     "modules": [],
     "slots": {
       "1": {
-        "load_name": "nest_12_reservoir_15ml",
+        "load_name": "opentrons_24_tuberack_eppendorf_1.5ml_safelock_snapcap",
         "role": "source"
       },
       "2": {
-        "load_name": "corning_96_wellplate_360ul_flat",
-        "role": "assay_reader"
+        "load_name": "nest_12_reservoir_15ml",
+        "role": "reagents"
       },
       "3": {
         "load_name": "corning_96_wellplate_360ul_flat",
         "role": "assay_reader"
       },
-      "10": {
-        "load_name": "opentrons_96_tiprack_300ul",
+      "4": {
+        "load_name": "opentrons_96_tiprack_20ul",
         "role": "tiprack"
       },
-      "11": {
+      "6": {
+        "load_name": "corning_96_wellplate_360ul_flat",
+        "role": "assay_reader"
+      },
+      "10": {
         "load_name": "opentrons_96_tiprack_300ul",
         "role": "tiprack"
       }
@@ -35,26 +41,32 @@
   },
   "reagents": {
     "Target_BSA": {
+      "stock_conc": 20.0,
+      "public_conc": 20.0,
+      "unit": "uM",
+      "role": "reagent"
+    },
+    "Free_L_Trp": {
       "stock_conc": 40.0,
       "public_conc": 40.0,
       "unit": "uM",
       "role": "reagent"
     },
-    "Free_L_Trp": {
-      "stock_conc": 80.0,
-      "public_conc": 80.0,
-      "unit": "uM",
-      "role": "reagent"
-    },
     "Candidate_1": {
-      "stock_conc": 2000.0,
-      "public_conc": 2000.0,
+      "stock_conc": 5000.0,
+      "public_conc": 5000.0,
       "unit": "uM",
       "role": "reagent"
     },
     "Candidate_2": {
-      "stock_conc": 2000.0,
-      "public_conc": 2000.0,
+      "stock_conc": 5000.0,
+      "public_conc": 5000.0,
+      "unit": "uM",
+      "role": "reagent"
+    },
+    "Candidate_3": {
+      "stock_conc": 5000.0,
+      "public_conc": 5000.0,
       "unit": "uM",
       "role": "reagent"
     },
@@ -68,34 +80,39 @@
   "initial_wells": {
     "1:A1": {
       "reagent": "Target_BSA",
-      "volume_ul": 5000.0,
-      "dead_volume_ul": 150.0
+      "volume_ul": 600.0,
+      "dead_volume_ul": 30.0
     },
     "1:A2": {
       "reagent": "Free_L_Trp",
-      "volume_ul": 5000.0,
-      "dead_volume_ul": 150.0
+      "volume_ul": 900.0,
+      "dead_volume_ul": 30.0
     },
-    "1:A3": {
+    "1:B1": {
       "reagent": "Candidate_1",
-      "volume_ul": 6000.0,
-      "dead_volume_ul": 200.0
+      "volume_ul": 1000.0,
+      "dead_volume_ul": 30.0
     },
-    "1:A4": {
+    "1:B2": {
       "reagent": "Candidate_2",
-      "volume_ul": 6000.0,
-      "dead_volume_ul": 200.0
+      "volume_ul": 1000.0,
+      "dead_volume_ul": 30.0
     },
-    "1:A5": {
+    "1:B3": {
+      "reagent": "Candidate_3",
+      "volume_ul": 1000.0,
+      "dead_volume_ul": 30.0
+    },
+    "2:A1": {
       "reagent": "PBS_Buffer",
-      "volume_ul": 14000.0,
+      "volume_ul": 14500.0,
       "dead_volume_ul": 400.0
     }
   },
   "reader": {
     "allowed_slots": [
-      "2",
-      "3"
+      "3",
+      "6"
     ],
     "channels": [
       "fl_280_340_rfu",
@@ -112,10 +129,13 @@
       220.0
     ],
     "reference_volume_ul": 200.0,
-    "allow_plate_swap": true,
+    "allow_plate_swap": false,
     "params": {
-      "kd_cand2_um": 42.0,
-      "quench_cand2": 0.68
+      "binder_reagent": "Candidate_3",
+      "ife_decoy_reagent": "Candidate_1",
+      "inert_reagent": "Candidate_2",
+      "kd_binder_um": 4.5,
+      "quench_binder": 0.72
     }
   },
   "budgets": {

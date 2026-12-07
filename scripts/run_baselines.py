@@ -116,27 +116,27 @@ def _naive_submission(policy: str, rubric: Dict[str, Any], seed: int) -> Dict[st
 
     if tid == "SCIOT-R02":
         if policy == "constant_midpoint":
-            return {"mechanism": "competitive", "km_um": 400.0, "ki_um": 150.0}
+            return {"mechanism": "competitive", "km_um": 400.0, "ki_um": 80.0}
         if policy == "textbook_default":
-            return {"mechanism": "competitive", "km_um": 100.0, "ki_um": 100.0}
+            return {"mechanism": "competitive", "km_um": 100.0, "ki_um": 50.0}
         mechs = ["competitive", "noncompetitive", "uncompetitive"]
         m = mechs[int(det_uniform([tid, seed, "m"], 0, 2.999))]
         return {
             "mechanism": m,
             "km_um": round(det_uniform([tid, seed, "km"], 20.0, 600.0), 2),
-            "ki_um": round(det_uniform([tid, seed, "ki"], 5.0, 300.0), 2),
+            "ki_um": round(det_uniform([tid, seed, "ki"], 1.0, 200.0), 2),
         }
 
     if tid == "SCIOT-R03":
         if policy == "constant_midpoint":
-            return {"specific_binder": "both", "kd_um": 200.0, "intrinsic_quench_fraction": 0.50}
+            return {"specific_binder": "none", "kd_um": 100.0, "intrinsic_quench_fraction": 0.50}
         if policy == "textbook_default":
-            return {"specific_binder": "Candidate_1", "kd_um": 105.0, "intrinsic_quench_fraction": 0.92}
-        opts = ["Candidate_1", "Candidate_2", "both", "neither"]
+            return {"specific_binder": "Candidate_1", "kd_um": 95.0, "intrinsic_quench_fraction": 0.92}
+        opts = ["Candidate_1", "Candidate_2", "Candidate_3", "none"]
         b = opts[int(det_uniform([tid, seed, "b"], 0, 3.999))]
         return {
             "specific_binder": b,
-            "kd_um": round(det_uniform([tid, seed, "kd"], 5.0, 500.0), 2),
+            "kd_um": round(det_uniform([tid, seed, "kd"], 0.5, 300.0), 2),
             "intrinsic_quench_fraction": round(det_uniform([tid, seed, "qf"], 0.1, 0.99), 3),
         }
 

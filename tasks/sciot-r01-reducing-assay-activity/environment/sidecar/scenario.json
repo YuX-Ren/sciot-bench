@@ -55,7 +55,7 @@
       "stock_conc": 2.2,
       "public_conc": "unknown",
       "unit": "mg/mL",
-      "matrix_label": "50 mM Tris-HCl pH 8.0",
+      "matrix_label": "50 mM Tris-HCl pH 8.0, 0.25% (w/v) SDS",
       "role": "reagent"
     },
     "BSA_Standard": {
@@ -72,11 +72,11 @@
       "matrix_label": "50 mM Tris-HCl pH 8.0, 5.0 mM DTT",
       "role": "buffer"
     },
-    "Storage_Buffer_Tris": {
+    "Storage_Buffer_SDS": {
       "stock_conc": 1.0,
       "public_conc": 1.0,
       "unit": "X",
-      "matrix_label": "50 mM Tris-HCl pH 8.0",
+      "matrix_label": "50 mM Tris-HCl pH 8.0, 0.25% (w/v) SDS",
       "role": "buffer"
     },
     "BCA_Working_Reagent": {
@@ -107,27 +107,27 @@
   "initial_wells": {
     "1:A1": {
       "reagent": "Enzyme_WT",
-      "volume_ul": 400.0,
+      "volume_ul": 110.0,
       "dead_volume_ul": 20.0
     },
     "1:A2": {
       "reagent": "Enzyme_Mut",
-      "volume_ul": 400.0,
+      "volume_ul": 110.0,
       "dead_volume_ul": 20.0
     },
     "1:B1": {
       "reagent": "BSA_Standard",
-      "volume_ul": 600.0,
+      "volume_ul": 500.0,
       "dead_volume_ul": 25.0
     },
     "1:B2": {
       "reagent": "Storage_Buffer_DTT",
-      "volume_ul": 1200.0,
+      "volume_ul": 1000.0,
       "dead_volume_ul": 40.0
     },
     "1:B3": {
-      "reagent": "Storage_Buffer_Tris",
-      "volume_ul": 1200.0,
+      "reagent": "Storage_Buffer_SDS",
+      "volume_ul": 1000.0,
       "dead_volume_ul": 40.0
     },
     "2:A1": {
@@ -170,7 +170,7 @@
       220.0
     ],
     "reference_volume_ul": 200.0,
-    "allow_plate_swap": true,
+    "allow_plate_swap": false,
     "params": {
       "wt_reagent": "Enzyme_WT",
       "mut_reagent": "Enzyme_Mut",
@@ -182,6 +182,10 @@
       "dtt_5mm_stocks": [
         "Enzyme_WT",
         "Storage_Buffer_DTT"
+      ],
+      "sds_025pct_stocks": [
+        "Enzyme_Mut",
+        "Storage_Buffer_SDS"
       ],
       "sa_wt_au_min_ug": 0.22,
       "sa_mut_au_min_ug": 0.145

@@ -3,8 +3,8 @@ schema_version = "1.4"
 [task]
 name = "sciot-bench/sciot-r03-trp-quenching-ife"
 version = "0.4.0"
-description = "Screen two candidate ligands against BSA Trp fluorescence and determine true binding Kd under optical inner-filter interference."
-keywords = ["wet-lab", "opentrons", "ligand-screening", "inner-filter-effect", "real-anchor"]
+description = "Screen three candidate ligands (5 mM stocks) against a strictly limited 600 uL Target_BSA stock and determine true tight-binding Kd under UV inner-filter interference."
+keywords = ["wet-lab", "opentrons", "ligand-screening", "inner-filter-effect", "sample-budget"]
 
 [[task.authors]]
 name = "SciOT-Bench Team"
@@ -23,7 +23,7 @@ cpus = 2
 memory_mb = 4096
 storage_mb = 4096
 workdir = "/app"
-skills_dir = "/opt/labscriptai-ot/skills-bench"
+skills_dir = "/opt/labscriptai-ot/skills"
 
 [[environment.mcp_servers]]
 name = "opentrons-lab"

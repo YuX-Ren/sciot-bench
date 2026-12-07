@@ -13,6 +13,13 @@
     },
     "pipettes": [
       {
+        "mount": "left",
+        "protocol_load_name": "p20_single_gen2",
+        "reported_name": "p20_single_gen2",
+        "model": "p20_single_gen2_v2.0",
+        "serial": "OT2-LEFT-SIM"
+      },
+      {
         "mount": "right",
         "protocol_load_name": "p300_single_gen2",
         "reported_name": "p300_single_gen2",

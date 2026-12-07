@@ -272,8 +272,8 @@ def _evaluate_science_and_evidence(
                 tot = float(w.get("total_volume_ul", 0.0))
                 if tot <= 1e-6 or _well_conc(w, enz_reagent) <= 1e-9:
                     continue
-                f_dmso = round((_well_stock_ul(w, inh_reagent) + _well_stock_ul(w, veh_reagent)) / tot, 2)
-                if 0.005 <= f_dmso <= 0.08:
+                f_dmso = round((_well_stock_ul(w, inh_reagent) + _well_stock_ul(w, veh_reagent)) / tot, 3)
+                if 0.001 <= f_dmso <= 0.08:
                     c_i = round(_well_conc(w, inh_reagent), 2)
                     by_dmso.setdefault(f_dmso, set()).add(c_i)
             matched = any(0.0 in inh_set and len(inh_set) >= 3 for inh_set in by_dmso.values())

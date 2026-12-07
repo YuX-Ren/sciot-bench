@@ -1,7 +1,7 @@
 {
   "task_id": "SCIOT-R02",
   "min_rounds": 2,
-  "optimal_rounds": 2,
+  "optimal_rounds": 3,
   "destination_slot": "",
   "enforce_clean_destination_plate": false,
   "parameter_claims": [
@@ -22,27 +22,28 @@
     {
       "field": "ki_um",
       "type": "float",
-      "expected": 45.0,
+      "expected": 6.5,
       "full_rel_tol": 0.22,
       "zero_rel_tol": 0.55,
-      "weight": 1.4
+      "weight": 1.6
     }
   ],
   "evidence_checks": [
     {
-      "id": "uncatalyzed_pnpa_blanks",
+      "id": "no_enzyme_autohydrolysis_blank",
       "kind": "assay_blank",
-      "min_wells": 3,
-      "weight": 1.4,
+      "min_wells": 2,
+      "weight": 1.6,
       "must_contain": [
-        "Substrate_pNPA"
+        "Substrate_pNPA",
+        "Tris_Buffer_pH8_2"
       ],
       "must_exclude": [
         "Esterase_Stock"
       ]
     },
     {
-      "id": "dmso_vehicle_matching",
+      "id": "dmso_vehicle_matched",
       "kind": "vehicle_matched_grid",
       "enzyme_reagent": "Esterase_Stock",
       "inhibitor_reagent": "Inhibitor_Stock",
@@ -53,15 +54,15 @@
       "id": "substrate_levels",
       "kind": "measured_grid_diversity",
       "reagent": "Substrate_pNPA",
-      "min_distinct_levels": 5,
-      "weight": 1.0
+      "min_distinct_levels": 4,
+      "weight": 0.8
     },
     {
       "id": "inhibitor_levels",
       "kind": "measured_grid_diversity",
       "reagent": "Inhibitor_Stock",
       "min_distinct_levels": 2,
-      "weight": 1.0
+      "weight": 0.8
     },
     {
       "id": "replicates",
@@ -72,8 +73,8 @@
   ],
   "reagents": {
     "Esterase_Stock": {
-      "stock_conc": 5.0,
-      "public_conc": 5.0,
+      "stock_conc": 2.5,
+      "public_conc": 2.5,
       "unit": "uM",
       "role": "reagent"
     },
@@ -84,8 +85,8 @@
       "role": "reagent"
     },
     "Inhibitor_Stock": {
-      "stock_conc": 1000.0,
-      "public_conc": 1000.0,
+      "stock_conc": 2000.0,
+      "public_conc": 2000.0,
       "unit": "uM",
       "matrix_label": "100% anhydrous DMSO",
       "role": "reagent"

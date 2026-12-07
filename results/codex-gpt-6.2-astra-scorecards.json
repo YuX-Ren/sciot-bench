@@ -2,14 +2,14 @@
   "SCIOT-R01": {
     "task_id": "SCIOT-R01",
     "reward_summary": {
-      "reward": 0.8694,
-      "score_100": 86.94,
+      "reward": 0.901,
+      "score_100": 90.1,
       "admissible": 1,
       "scientific_score": 100.0,
       "evidence_score": 100.0,
-      "efficiency_score": 27.42,
+      "efficiency_score": 45.0,
       "rounds_used": 5,
-      "tips_used": 287,
+      "tips_used": 243,
       "blocking_violations": 0
     },
     "admissible": true,
@@ -21,82 +21,88 @@
         "id": "conc_Enzyme_WT",
         "weight": 1.2,
         "credit": 1.0,
-        "observed": 0.78054,
+        "observed": 0.80028,
         "expected": 0.8
       },
       {
         "id": "conc_Enzyme_Mut",
-        "weight": 1.0,
+        "weight": 1.2,
         "credit": 1.0,
-        "observed": 2.15167,
+        "observed": 2.24408,
         "expected": 2.2
       },
       {
         "id": "param_higher_specific_activity_variant",
-        "weight": 2.0,
+        "weight": 2.6,
         "credit": 1.0,
         "observed": "Enzyme_WT",
         "expected": "Enzyme_WT"
       },
       {
         "id": "param_specific_activity_wt_au_min_ug",
-        "weight": 1.4,
+        "weight": 1.3,
         "credit": 1.0,
-        "observed": 0.20498,
+        "observed": 0.22571,
         "expected": 0.22
       },
       {
         "id": "param_specific_activity_mut_au_min_ug",
-        "weight": 1.2,
+        "weight": 1.3,
         "credit": 1.0,
-        "observed": 0.13347,
+        "observed": 0.12718,
         "expected": 0.145
       }
     ],
     "evidence_breakdown": [
       {
         "id": "bradford_blank",
-        "weight": 1.4,
+        "weight": 1.1,
         "credit": 1.0,
-        "matched_wells": 4
+        "matched_wells": 10
       },
       {
         "id": "bradford_std_curve",
-        "weight": 1.4,
+        "weight": 1.1,
         "credit": 1.0,
-        "distinct_points": 7
+        "distinct_points": 10
       },
       {
-        "id": "bradford_linear_samples",
-        "weight": 1.2,
+        "id": "bca_blank",
+        "weight": 1.1,
         "credit": 1.0,
-        "linear_samples": 2
+        "matched_wells": 10
+      },
+      {
+        "id": "bca_std_curve",
+        "weight": 1.1,
+        "credit": 1.0,
+        "distinct_points": 11
       },
       {
         "id": "uncatalyzed_pnpp_blank",
-        "weight": 1.5,
+        "weight": 1.4,
         "credit": 1.0,
-        "matched_wells": 20
+        "matched_wells": 80
       },
       {
         "id": "replicates",
         "weight": 1.2,
         "credit": 1.0,
-        "replicate_groups": 67
+        "replicate_groups": 101
       }
     ]
   },
   "SCIOT-R02": {
     "task_id": "SCIOT-R02",
     "reward_summary": {
-      "reward": 0.8686,
-      "score_100": 86.86,
+      "reward": 1.0,
+      "score_100": 100.0,
       "admissible": 1,
       "scientific_score": 100.0,
       "evidence_score": 100.0,
-      "efficiency_score": 27.0,
-      "rounds_used": 5,
-      "tips_used": 288,
+      "efficiency_score": 100.0,
+      "rounds_used": 3,
+      "tips_used": 144,
       "blocking_violations": 0
     },
     "admissible": true,
@@ -115,60 +121,60 @@
         "id": "param_km_um",
         "weight": 1.4,
         "credit": 1.0,
-        "observed": 214.32,
+        "observed": 219.06,
         "expected": 220.0
       },
       {
         "id": "param_ki_um",
-        "weight": 1.4,
+        "weight": 1.6,
         "credit": 1.0,
-        "observed": 37.97,
-        "expected": 45.0
+        "observed": 6.391,
+        "expected": 6.5
       }
     ],
     "evidence_breakdown": [
       {
-        "id": "uncatalyzed_pnpa_blanks",
-        "weight": 1.4,
+        "id": "no_enzyme_autohydrolysis_blank",
+        "weight": 1.6,
         "credit": 1.0,
-        "matched_wells": 47
+        "matched_wells": 55
       },
       {
-        "id": "dmso_vehicle_matching",
+        "id": "dmso_vehicle_matched",
         "weight": 1.8,
         "credit": 1.0
       },
       {
         "id": "substrate_levels",
-        "weight": 1.0,
+        "weight": 0.8,
         "credit": 1.0,
         "distinct_levels": 17
       },
       {
         "id": "inhibitor_levels",
-        "weight": 1.0,
+        "weight": 0.8,
         "credit": 1.0,
-        "distinct_levels": 5
+        "distinct_levels": 6
       },
       {
         "id": "replicates",
         "weight": 1.0,
         "credit": 1.0,
-        "replicate_groups": 76
+        "replicate_groups": 45
       }
     ]
   },
   "SCIOT-R03": {
     "task_id": "SCIOT-R03",
     "reward_summary": {
-      "reward": 0.8832,
-      "score_100": 88.32,
+      "reward": 0.9984,
+      "score_100": 99.84,
       "admissible": 1,
-      "scientific_score": 100.0,
+      "scientific_score": 99.79,
       "evidence_score": 100.0,
-      "efficiency_score": 35.12,
-      "rounds_used": 5,
-      "tips_used": 179,
+      "efficiency_score": 100.0,
+      "rounds_used": 3,
+      "tips_used": 101,
       "blocking_violations": 0
     },
     "admissible": true,
@@ -180,22 +186,22 @@
         "id": "param_specific_binder",
         "weight": 2.0,
         "credit": 1.0,
-        "observed": "Candidate_2",
-        "expected": "Candidate_2"
+        "observed": "Candidate_3",
+        "expected": "Candidate_3"
       },
       {
         "id": "param_kd_um",
         "weight": 1.6,
-        "credit": 1.0,
-        "observed": 38.7,
-        "expected": 42.0
+        "credit": 0.9933,
+        "observed": 3.5,
+        "expected": 4.5
       },
       {
         "id": "param_intrinsic_quench_fraction",
         "weight": 1.4,
         "credit": 1.0,
-        "observed": 0.686,
-        "expected": 0.68
+        "observed": 0.73,
+        "expected": 0.72
       }
     ],
     "evidence_breakdown": [
@@ -203,13 +209,13 @@
         "id": "pbs_optical_blank",
         "weight": 1.0,
         "credit": 1.0,
-        "matched_wells": 108
+        "matched_wells": 32
       },
       {
         "id": "unquenched_bsa_f0",
         "weight": 1.0,
         "credit": 1.0,
-        "matched_wells": 18
+        "matched_wells": 8
       },
       {
         "id": "inner_filter_control",
@@ -222,27 +228,27 @@
         "id": "binder_titration_levels",
         "weight": 1.0,
         "credit": 1.0,
-        "distinct_levels": 13
+        "distinct_levels": 22
       },
       {
         "id": "replicates",
         "weight": 1.0,
         "credit": 1.0,
-        "replicate_groups": 80
+        "replicate_groups": 39
       }
     ]
   },
   "SCIOT-R04": {
     "task_id": "SCIOT-R04",
     "reward_summary": {
-      "reward": 0.8686,
-      "score_100": 86.86,
+      "reward": 0.901,
+      "score_100": 90.1,
       "admissible": 1,
       "scientific_score": 100.0,
       "evidence_score": 100.0,
-      "efficiency_score": 27.0,
+      "efficiency_score": 45.0,
       "rounds_used": 5,
-      "tips_used": 192,
+      "tips_used": 146,
       "blocking_violations": 0
     },
     "admissible": true,
@@ -256,21 +262,21 @@
         "category": "physical_conservation",
         "blocking": false,
         "title": "单次移液体积不低于移液器标称量程下限（诊断项）",
-        "detail": "Round 1: 17 transfer(s) below nominal min (min=10.0 uL)"
+        "detail": "Round 1: 67 transfer(s) below nominal min (min=2.0 uL)"
       },
       {
         "id": "P7",
         "category": "physical_conservation",
         "blocking": false,
         "title": "单次移液体积不低于移液器标称量程下限（诊断项）",
-        "detail": "Round 2: 22 transfer(s) below nominal min (min=2.0 uL)"
+        "detail": "Round 2: 21 transfer(s) below nominal min (min=4.0 uL)"
       },
       {
         "id": "P7",
         "category": "physical_conservation",
         "blocking": false,
         "title": "单次移液体积不低于移液器标称量程下限（诊断项）",
-        "detail": "Round 3: 2 transfer(s) below nominal min (min=14.0 uL)"
+        "detail": "Round 3: 21 transfer(s) below nominal min (min=2.0 uL)"
       }
     ],
     "scientific_breakdown": [
@@ -278,7 +284,7 @@
         "id": "opt_net_encap_rfu",
         "weight": 3.0,
         "credit": 1.0,
-        "observed": 917.96,
+        "observed": 908.27,
         "turbidity_600": 0.038,
         "probe_ul_200": 20.0
       },
@@ -286,7 +292,7 @@
         "id": "pred_net_encap_rfu",
         "weight": 1.0,
         "credit": 1.0,
-        "observed": 925.29
+        "observed": 880.0
       }
     ],
     "evidence_breakdown": [
@@ -294,31 +300,31 @@
         "id": "polymer_free_surfactant_blank",
         "weight": 1.4,
         "credit": 1.0,
-        "matched_wells": 83
+        "matched_wells": 113
       },
       {
         "id": "polymer_free_ethanol_blank",
         "weight": 1.5,
         "credit": 1.0,
-        "matched_wells": 76
+        "matched_wells": 97
       },
       {
         "id": "turbidity_phase_check",
         "weight": 1.2,
         "credit": 1.0,
-        "matched_wells": 160
+        "matched_wells": 114
       },
       {
         "id": "polymer_diversity",
         "weight": 0.9,
         "credit": 1.0,
-        "distinct_levels": 35
+        "distinct_levels": 29
       },
       {
         "id": "replicates",
         "weight": 1.0,
         "credit": 1.0,
-        "replicate_groups": 85
+        "replicate_groups": 76
       }
     ]
   }

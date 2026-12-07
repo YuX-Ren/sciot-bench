@@ -21,25 +21,24 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     nodejs \
     npm \
     ripgrep \
-    && npm install -g @openai/codex \
-    && codex --version \
-    && git clone --branch v0.1.5 --depth 1 https://github.com/KRATSZ/labscriptai-ot.git /opt/labscriptai-ot \
-    && rm -rf /opt/labscriptai-ot/.git \
-    && cd /opt/labscriptai-ot/servers/opentrons-mcp \
-    && npm ci --omit=dev --no-audit --no-fund \
-    && mkdir -p /opt/labscriptai-ot/skills-bench /var/lib/labscriptai-plugin-data \
-    && cp -R /opt/labscriptai-ot/skills/opentrons-protocol-author /opt/labscriptai-ot/skills-bench/ \
-    && cp -R /opt/labscriptai-ot/skills/opentrons-protocol-verify /opt/labscriptai-ot/skills-bench/ \
-    && cp -R /opt/labscriptai-ot/skills/opentrons-simulation-repair /opt/labscriptai-ot/skills-bench/ \
-    && cp -R /opt/labscriptai-ot/skills/opentrons-protocol-library /opt/labscriptai-ot/skills-bench/ \
-    && chmod -R 777 /var/lib/labscriptai-plugin-data \
-    && npm cache clean --force \
     && rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g @openai/codex --fetch-retries=5 --fetch-retry-mintimeout=10000 \
+    && codex --version \
+    && npm cache clean --force
 
 WORKDIR /opt/sciot-runtime
 
 COPY docker/requirements-container.txt /opt/sciot-runtime/requirements.txt
 RUN pip install --no-cache-dir -r /opt/sciot-runtime/requirements.txt
+
+# Embed unmodified labscriptai-ot directly from repository as the agent entry harness
+COPY labscriptai-ot /opt/labscriptai-ot
+RUN cd /opt/labscriptai-ot/servers/opentrons-mcp \
+    && npm ci --omit=dev --no-audit --no-fund --fetch-retries=5 \
+    && mkdir -p /var/lib/labscriptai-plugin-data \
+    && chmod -R 777 /var/lib/labscriptai-plugin-data \
+    && npm cache clean --force
 
 # Copy ONLY generic engine code (zero task configs, zero hidden constants, zero rubrics)
 COPY docker/pyproject-container.toml /opt/sciot-runtime/pyproject.toml

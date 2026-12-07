@@ -124,6 +124,11 @@ class PersistentRoundTracker(OpentronsStateTracker):
                 w = self._get_or_create_well(lw_id, well_name)
                 self.waste_wells.add(w.key)
 
+    def _handle_load_liquid(self, params: Mapping[str, Any]) -> None:
+        # `well.load_liquid()` in a protocol is a static annotation for preflight checkers (LogicPass),
+        # never a physical liquid addition on the persistent deck.
+        return
+
     def _handle_pickup_tip(self, params: Mapping[str, Any]) -> None:
         pid = str(params.get("pipetteId", ""))
         self._drawn_slot_wells_by_pipette[pid] = set()
@@ -222,6 +227,7 @@ class PersistentLabSession:
         self.tips_used_total: int = 0
         self.rounds: List[Dict[str, Any]] = []
         self.consumed_intermediate_slot_wells: Set[str] = set()
+        self.first_read_round_by_slot_well: Dict[str, int] = {}
         self.finalized: bool = False
         self.submission: Optional[Dict[str, Any]] = None
         self._persist()
@@ -272,6 +278,14 @@ class PersistentLabSession:
             if r_meta.get("matrix_label"):
                 entry["matrix_label"] = r_meta["matrix_label"]
             source_wells.append(entry)
+        occupied_by_slot: Dict[str, List[str]] = {}
+        for sw, w in sorted(self.wells_by_slot_well.items()):
+            if sw in self.initial_seeded_slot_wells or sw in self.waste_slot_wells:
+                continue
+            if w.total_volume_ul > 1e-6 or w.contaminated:
+                s_id, w_id = sw.split(":", 1)
+                occupied_by_slot.setdefault(s_id, []).append(w_id)
+
         return {
             "task_id": self.task_id,
             "round_index": self.round_index,
@@ -289,7 +303,9 @@ class PersistentLabSession:
                 "channels": self.reader_cfg.get("channels", []),
                 "default_channels": self.reader_cfg.get("default_channels", self.reader_cfg.get("channels", [])),
                 "read_volume_range_ul": self.reader_cfg.get("read_volume_range_ul", [100.0, 300.0]),
+                "allow_plate_swap": bool(self.reader_cfg.get("allow_plate_swap", False)),
             },
+            "occupied_plate_wells": occupied_by_slot,
             "source_wells": source_wells,
         }
 
@@ -344,6 +360,13 @@ class PersistentLabSession:
             }
         if not isinstance(protocol_code, str) or not protocol_code.strip():
             return {"ok": False, "error": "empty_protocol", "message": "Protocol source code is empty."}
+
+        if clear_read_slot_after and not self.reader_cfg.get("allow_plate_swap", False):
+            return {
+                "ok": False,
+                "error": "plate_swap_unavailable",
+                "message": "No spare microplates are loaded on the unattended deck; allocate unused wells on existing assay plates.",
+            }
 
         allowed_read_slots = [str(s) for s in (self.reader_cfg.get("allowed_slots") or [])]
         if read_slot is not None and str(read_slot) not in allowed_read_slots:
@@ -485,11 +508,16 @@ class PersistentLabSession:
         measured_slot_wells: Optional[Dict[str, Any]] = None
         if read_slot is not None:
             r_slot = str(read_slot)
-            slot_wells_dict = {
-                sw.split(":", 1)[1]: w.to_dict(self.reagent_specs)
-                for sw, w in self.wells_by_slot_well.items()
-                if sw.startswith(f"{r_slot}:") and sw not in self.waste_slot_wells and w.total_volume_ul > 1e-6
-            }
+            slot_wells_dict: Dict[str, Dict[str, Any]] = {}
+            for sw, w in self.wells_by_slot_well.items():
+                if sw.startswith(f"{r_slot}:") and sw not in self.waste_slot_wells and w.total_volume_ul > 1e-6:
+                    w_name = sw.split(":", 1)[1]
+                    wd = w.to_dict(self.reagent_specs)
+                    prev_r = self.first_read_round_by_slot_well.get(sw)
+                    wd["age_rounds"] = max(0, self.round_index - prev_r) if prev_r is not None else 0
+                    slot_wells_dict[w_name] = wd
+                    if prev_r is None:
+                        self.first_read_round_by_slot_well[sw] = self.round_index
             measured_slot_wells = deepcopy(slot_wells_dict)
             readout = simulate_plate_readout(
                 task_id=self.task_id,

@@ -20,13 +20,14 @@ from typing import Any, Dict, List, Mapping, Optional, Set
 
 
 def resolve_labscriptai_root() -> Optional[Path]:
-    """Locate an installed or sibling `labscriptai-ot` checkout."""
+    """Locate the embedded or installed `labscriptai-ot` harness root."""
     candidates: List[Path] = []
     env_root = os.environ.get("OPENTRONS_PLUGIN_ROOT")
     if env_root:
         candidates.append(Path(env_root))
+    # Embedded harness inside sciot-bench repository root
+    candidates.append(Path(__file__).resolve().parents[2] / "labscriptai-ot")
     candidates.append(Path("/opt/labscriptai-ot"))
-    # Sibling checkout on developer workstations: <workspace>/../labscriptai-ot
     candidates.append(Path(__file__).resolve().parents[3] / "labscriptai-ot")
 
     for cand in candidates:
@@ -169,9 +170,13 @@ def evaluate_round_logicpass(
             well_roles[well_key(lw_id, well_name)] = "waste"
 
     try:
+        clean_analysis = dict(analysis)
+        clean_analysis["commands"] = [
+            cmd for cmd in (analysis.get("commands") or []) if cmd.get("commandType") != "loadLiquid"
+        ]
         with tempfile.TemporaryDirectory(prefix="sciot-lp-") as tmpdir:
             analysis_file = Path(tmpdir) / "analysis.json"
-            analysis_file.write_text(json.dumps(dict(analysis)), encoding="utf-8")
+            analysis_file.write_text(json.dumps(clean_analysis), encoding="utf-8")
             adapter = load_analyze_json(analysis_file)
         setup = PhysicalSetup(
             initial_volumes=initial_volumes,

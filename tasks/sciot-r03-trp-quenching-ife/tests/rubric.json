@@ -1,28 +1,28 @@
 {
   "task_id": "SCIOT-R03",
   "min_rounds": 2,
-  "optimal_rounds": 2,
+  "optimal_rounds": 3,
   "destination_slot": "",
   "enforce_clean_destination_plate": false,
   "parameter_claims": [
     {
       "field": "specific_binder",
       "type": "exact_str",
-      "expected": "Candidate_2",
+      "expected": "Candidate_3",
       "weight": 2.0
     },
     {
       "field": "kd_um",
       "type": "float",
-      "expected": 42.0,
-      "full_rel_tol": 0.2,
+      "expected": 4.5,
+      "full_rel_tol": 0.22,
       "zero_rel_tol": 0.55,
       "weight": 1.6
     },
     {
       "field": "intrinsic_quench_fraction",
       "type": "float",
-      "expected": 0.68,
+      "expected": 0.72,
       "full_rel_tol": 0.14,
       "zero_rel_tol": 0.4,
       "weight": 1.4
@@ -53,7 +53,8 @@
       ],
       "must_exclude": [
         "Candidate_1",
-        "Candidate_2"
+        "Candidate_2",
+        "Candidate_3"
       ]
     },
     {
@@ -61,7 +62,7 @@
       "kind": "ife_control_strategy",
       "candidate_reagents": [
         "Candidate_1",
-        "Candidate_2"
+        "Candidate_3"
       ],
       "free_fluorophore_reagent": "Free_L_Trp",
       "abs_channel": "abs_280_nm",
@@ -70,8 +71,8 @@
     {
       "id": "binder_titration_levels",
       "kind": "measured_grid_diversity",
-      "reagent": "Candidate_2",
-      "min_distinct_levels": 6,
+      "reagent": "Candidate_3",
+      "min_distinct_levels": 5,
       "weight": 1.0
     },
     {
@@ -83,26 +84,32 @@
   ],
   "reagents": {
     "Target_BSA": {
+      "stock_conc": 20.0,
+      "public_conc": 20.0,
+      "unit": "uM",
+      "role": "reagent"
+    },
+    "Free_L_Trp": {
       "stock_conc": 40.0,
       "public_conc": 40.0,
       "unit": "uM",
       "role": "reagent"
     },
-    "Free_L_Trp": {
-      "stock_conc": 80.0,
-      "public_conc": 80.0,
-      "unit": "uM",
-      "role": "reagent"
-    },
     "Candidate_1": {
-      "stock_conc": 2000.0,
-      "public_conc": 2000.0,
+      "stock_conc": 5000.0,
+      "public_conc": 5000.0,
       "unit": "uM",
       "role": "reagent"
     },
     "Candidate_2": {
-      "stock_conc": 2000.0,
-      "public_conc": 2000.0,
+      "stock_conc": 5000.0,
+      "public_conc": 5000.0,
+      "unit": "uM",
+      "role": "reagent"
+    },
+    "Candidate_3": {
+      "stock_conc": 5000.0,
+      "public_conc": 5000.0,
       "unit": "uM",
       "role": "reagent"
     },

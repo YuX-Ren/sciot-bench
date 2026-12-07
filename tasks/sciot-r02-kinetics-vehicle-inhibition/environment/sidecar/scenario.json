@@ -5,11 +5,11 @@
     "robot": "OT-2",
     "pipettes": [
       "p20_single_gen2",
-      "p300_single_gen2"
+      "p300_multi_gen2"
     ],
     "pipette_mounts": {
       "left": "p20_single_gen2",
-      "right": "p300_single_gen2"
+      "right": "p300_multi_gen2"
     },
     "modules": [],
     "slots": {
@@ -32,17 +32,13 @@
       "10": {
         "load_name": "opentrons_96_tiprack_300ul",
         "role": "tiprack"
-      },
-      "11": {
-        "load_name": "opentrons_96_tiprack_300ul",
-        "role": "tiprack"
       }
     }
   },
   "reagents": {
     "Esterase_Stock": {
-      "stock_conc": 5.0,
-      "public_conc": 5.0,
+      "stock_conc": 2.5,
+      "public_conc": 2.5,
       "unit": "uM",
       "role": "reagent"
     },
@@ -53,8 +49,8 @@
       "role": "reagent"
     },
     "Inhibitor_Stock": {
-      "stock_conc": 1000.0,
-      "public_conc": 1000.0,
+      "stock_conc": 2000.0,
+      "public_conc": 2000.0,
       "unit": "uM",
       "matrix_label": "100% anhydrous DMSO",
       "role": "reagent"
@@ -76,27 +72,27 @@
   "initial_wells": {
     "1:A1": {
       "reagent": "Esterase_Stock",
-      "volume_ul": 4000.0,
-      "dead_volume_ul": 150.0
+      "volume_ul": 5000.0,
+      "dead_volume_ul": 300.0
     },
     "1:A2": {
       "reagent": "Substrate_pNPA",
-      "volume_ul": 9000.0,
+      "volume_ul": 8000.0,
       "dead_volume_ul": 300.0
     },
     "1:A3": {
       "reagent": "Inhibitor_Stock",
-      "volume_ul": 4000.0,
+      "volume_ul": 1500.0,
       "dead_volume_ul": 150.0
     },
     "1:A4": {
       "reagent": "DMSO_Solvent",
-      "volume_ul": 5000.0,
+      "volume_ul": 3500.0,
       "dead_volume_ul": 150.0
     },
     "1:A5": {
       "reagent": "Tris_Buffer_pH8_2",
-      "volume_ul": 14000.0,
+      "volume_ul": 14500.0,
       "dead_volume_ul": 400.0
     }
   },
@@ -118,19 +114,19 @@
       220.0
     ],
     "reference_volume_ul": 200.0,
-    "allow_plate_swap": true,
+    "allow_plate_swap": false,
     "params": {
       "inhibitor_reagent": "Inhibitor_Stock",
       "mechanism": "uncompetitive",
       "km_um": 220.0,
-      "ki_um": 45.0,
-      "kcat_per_um": 64.0,
+      "ki_um": 6.5,
+      "kcat_per_um": 128.0,
       "k_bg": 0.02
     }
   },
   "budgets": {
     "max_rounds": 5,
-    "max_tips": 288,
+    "max_tips": 192,
     "max_repair_turns": 6
   }
 }

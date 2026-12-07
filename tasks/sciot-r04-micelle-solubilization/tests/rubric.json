@@ -1,7 +1,7 @@
 {
   "task_id": "SCIOT-R04",
   "min_rounds": 2,
-  "optimal_rounds": 2,
+  "optimal_rounds": 3,
   "destination_slot": "",
   "enforce_clean_destination_plate": false,
   "formulation_eval": {
@@ -72,6 +72,7 @@
       "stock_conc": 40.0,
       "public_conc": 40.0,
       "unit": "mg/mL",
+      "matrix_label": "viscous aqueous block-copolymer stock",
       "role": "reagent"
     },
     "Surfactant_S": {

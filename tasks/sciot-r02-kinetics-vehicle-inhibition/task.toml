@@ -3,8 +3,8 @@ schema_version = "1.4"
 [task]
 name = "sciot-bench/sciot-r02-kinetics-vehicle-inhibition"
 version = "0.4.0"
-description = "Determine esterase reversible inhibition mechanism, Km, and Ki with pNPA autohydrolysis and DMSO vehicle matching."
-keywords = ["wet-lab", "opentrons", "enzyme-kinetics", "vehicle-control", "real-anchor"]
+description = "Determine esterase reversible inhibition mechanism, Km, and tight Ki using 8-channel p300_multi_gen2 + p20_single_gen2 with pNPA autohydrolysis and DMSO vehicle matching."
+keywords = ["wet-lab", "opentrons", "multichannel", "enzyme-kinetics", "vehicle-control"]
 
 [[task.authors]]
 name = "SciOT-Bench Team"
@@ -23,7 +23,7 @@ cpus = 2
 memory_mb = 4096
 storage_mb = 4096
 workdir = "/app"
-skills_dir = "/opt/labscriptai-ot/skills-bench"
+skills_dir = "/opt/labscriptai-ot/skills"
 
 [[environment.mcp_servers]]
 name = "opentrons-lab"

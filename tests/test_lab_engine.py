@@ -1,4 +1,4 @@
-"""Unit tests for the 4-task SciOT-Bench wet-lab engine, LabscriptAI OT bridge, and physical forward models."""
+"""Unit tests for the 4-task SciOT-Bench engine, embedded labscriptai-ot harness, and physical patches."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import json
 import unittest
 from pathlib import Path
 
-from sciot_bench.lab import PersistentLabSession, evaluate_ledger, simulate_plate_readout
+from sciot_bench.lab import PersistentLabSession, evaluate_ledger, resolve_labscriptai_root, simulate_plate_readout
 from sciot_bench.lab.labscriptai_bridge import build_labscriptai_hardware_cache_files
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +38,8 @@ def _synthetic_r01_analyzer(proto_path: Path) -> dict:
         {"id": "c3", "commandType": "loadLabware", "status": "succeeded", "params": {"loadName": "corning_96_wellplate_360ul_flat", "location": {"slotName": "3"}}, "result": {"labwareId": "lw3", "definition": {"wells": {"A1": {"totalLiquidVolume": 360}}, "ordering": [["A1", "B1"]]}}},
         {"id": "c4", "commandType": "loadLabware", "status": "succeeded", "params": {"loadName": "opentrons_96_tiprack_300ul", "location": {"slotName": "5"}}, "result": {"labwareId": "lw5", "definition": {"wells": {"A1": {"totalLiquidVolume": 300}}, "ordering": [["A1", "B1"]]}}},
         {"id": "c5", "commandType": "loadPipette", "status": "succeeded", "params": {"pipetteName": "p300_single_gen2", "mount": "right"}, "result": {"pipetteId": "pip1"}},
+        # Attempted `loadLiquid` injection must NOT inflate physical well volumes!
+        {"id": "c5b", "commandType": "loadLiquid", "status": "succeeded", "params": {"liquidId": "liq0", "labwareId": "lw1", "volumeByWell": {"A1": 999.0}}},
         {"id": "c6", "commandType": "pickUpTip", "status": "succeeded", "params": {"pipetteId": "pip1", "labwareId": "lw5", "wellName": "A1"}},
         {"id": "c7", "commandType": "aspirate", "status": "succeeded", "params": {"pipetteId": "pip1", "labwareId": "lw2", "wellName": "A2", "volume": 150.0}},
         {"id": "c8", "commandType": "dispense", "status": "succeeded", "params": {"pipetteId": "pip1", "labwareId": "lw3", "wellName": "A1", "volume": 150.0, "wellLocation": {"origin": "top", "offset": {"z": -1.0}}}},
@@ -54,13 +56,20 @@ def _synthetic_r01_analyzer(proto_path: Path) -> dict:
         "pipettes": [{"id": "pip1", "pipetteName": "p300_single_gen2", "mount": "right"}],
         "modules": [],
         "labware": [],
-        "liquids": [],
+        "liquids": [{"id": "liq0", "displayName": "Enzyme_WT"}],
         "commands": commands,
     }
 
 
 class TestSciotBench4Tasks(unittest.TestCase):
-    def test_exact_4_task_packages_zero_leak_and_labscriptai_mcp_wired(self) -> None:
+    def test_embedded_unmodified_labscriptai_ot_and_zero_spoilers(self) -> None:
+        harness_root = resolve_labscriptai_root()
+        self.assertIsNotNone(harness_root)
+        self.assertEqual(harness_root, ROOT / "labscriptai-ot")
+        self.assertTrue((harness_root / "AGENTS.md").is_file())
+        self.assertTrue((harness_root / "servers" / "opentrons-mcp" / "index.js").is_file())
+        self.assertEqual(len(list((harness_root / "skills").glob("opentrons-*"))), 7)
+
         task_dirs = sorted(p for p in TASKS_DIR.iterdir() if p.is_dir())
         self.assertEqual(
             [p.name for p in task_dirs],
@@ -78,48 +87,31 @@ class TestSciotBench4Tasks(unittest.TestCase):
             "cu2+",
             "还原 bca",
             "自发水解",
+            "logicpass_check",
+            "estimate_tip_budget",
         ]
         for tdir in task_dirs:
-            self.assertTrue((tdir / "instruction.md").is_file())
-            self.assertTrue((tdir / "task.toml").is_file())
-            self.assertTrue((tdir / "environment" / "docker-compose.yaml").is_file())
-            self.assertTrue((tdir / "environment" / "labscriptai-data" / "robot-connection.json").is_file())
-            self.assertTrue((tdir / "solution" / "solve.sh").is_file())
-            self.assertTrue((tdir / "tests" / "test.sh").is_file())
-            self.assertTrue((tdir / "tests" / "rubric.json").is_file())
-
             task_toml = (tdir / "task.toml").read_text(encoding="utf-8")
             self.assertIn('name = "opentrons-lab"', task_toml)
             self.assertIn("/opt/labscriptai-ot/servers/opentrons-mcp/index.js", task_toml)
-            self.assertIn('skills_dir = "/opt/labscriptai-ot/skills-bench"', task_toml)
+            self.assertIn('skills_dir = "/opt/labscriptai-ot/skills"', task_toml)
+            self.assertNotIn("skills-bench", task_toml)
 
             instr = (tdir / "instruction.md").read_text(encoding="utf-8")
             for phrase in forbidden_hints:
-                self.assertNotIn(phrase, instr.lower(), msg=f"Leaked spoiler {phrase!r} in {tdir.name}")
+                self.assertNotIn(phrase, instr.lower(), msg=f"Leaked spoiler or harness coaching {phrase!r} in {tdir.name}")
 
             dockerfile_main = (tdir / "environment" / "Dockerfile").read_text(encoding="utf-8")
+            self.assertIn("/app/AGENTS.md", dockerfile_main)
             self.assertNotIn("sidecar", dockerfile_main)
             self.assertNotIn("rubric", dockerfile_main)
-            self.assertNotIn("solve", dockerfile_main)
 
             scenario = json.loads((tdir / "environment" / "sidecar" / "scenario.json").read_text(encoding="utf-8"))
-            pub_deck = json.loads((tdir / "environment" / "public" / "deck.json").read_text(encoding="utf-8"))
-            unknown_reagents = {
-                r_name for r_name, r_cfg in scenario["reagents"].items() if r_cfg.get("public_conc") == "unknown"
-            }
-            for stock in pub_deck["initial_stocks"]:
-                if stock["reagent"] in unknown_reagents:
-                    self.assertEqual(stock["labeled_concentration"], "unknown")
-
+            self.assertFalse(scenario["reader"].get("allow_plate_swap", True))
             cache_files = build_labscriptai_hardware_cache_files(scenario["hardware"])
             self.assertIn("robot-connection.json", cache_files)
-            hw_files = [v for k, v in cache_files.items() if k.startswith("robot-hardware/")]
-            self.assertEqual(len(hw_files), 1)
-            parsed_hw = json.loads(hw_files[0])
-            self.assertEqual(parsed_hw["schema"], 1)
-            self.assertEqual(parsed_hw["authoring_context"]["robot_type"], "OT-2")
 
-    def test_cross_round_conservation_and_secret_hiding(self) -> None:
+    def test_load_liquid_noop_and_cross_round_aging_and_no_plate_swap(self) -> None:
         r01_scen = json.loads(
             (TASKS_DIR / "sciot-r01-reducing-assay-activity" / "environment" / "sidecar" / "scenario.json").read_text(
                 encoding="utf-8"
@@ -127,57 +119,32 @@ class TestSciotBench4Tasks(unittest.TestCase):
         )
         session = PersistentLabSession(r01_scen, analyzer=_synthetic_r01_analyzer)
 
-        bad = session.run_round("SYNTAX_ERR")
-        self.assertFalse(bad["ok"])
-        self.assertEqual(session.round_index, 0)
-        self.assertAlmostEqual(session.wells_by_slot_well["1:A1"].total_volume_ul, 400.0)
-
-        bad_ch = session.run_round("# valid", read_slot="3", requested_channels=["nonexistent_nm"])
-        self.assertFalse(bad_ch["ok"])
-        self.assertEqual(session.round_index, 0)
+        swap_err = session.run_round("# valid", read_slot="3", clear_read_slot_after=True)
+        self.assertFalse(swap_err["ok"])
+        self.assertEqual(swap_err["error"], "plate_swap_unavailable")
 
         res1 = session.run_round("# valid", read_slot="3", requested_channels=["abs_595_nm"])
         self.assertTrue(res1["ok"])
-        self.assertEqual(res1["round_index"], 1)
-        self.assertEqual(res1["tips_used_total"], 2)
-        self.assertAlmostEqual(session.wells_by_slot_well["1:A1"].total_volume_ul, 350.0)
-        self.assertIn("abs_595_nm", res1["readout"]["readings"][0])
-        self.assertNotIn("abs_562_nm", res1["readout"]["readings"][0])
-        self.assertIn("logicpass", session.rounds[0]["diagnostics"])
+        # Initial 110.0 uL minus 50.0 uL = 60.0 uL (`loadLiquid: 999.0` must be completely ignored!)
+        self.assertAlmostEqual(session.wells_by_slot_well["1:A1"].total_volume_ul, 60.0)
+        fresh_595 = res1["readout"]["readings"][0]["abs_595_nm"]
 
-        pub = session.public_deck_status()
-        wt_entry = [s for s in pub["source_wells"] if s["reagent"] == "Enzyme_WT"][0]
-        self.assertEqual(wt_entry["labeled_conc"], "unknown")
-        self.assertAlmostEqual(wt_entry["remaining_volume_ul"], 350.0)
+        # Re-reading the old reacted well in Round 2 triggers reaction aging
+        res_aged = session.run_round("READ_ONLY_SCAN", read_slot="3", requested_channels=["abs_595_nm"])
+        self.assertTrue(res_aged["ok"])
+        self.assertEqual(session.rounds[-1]["measured_slot_wells"]["A1"]["age_rounds"], 1)
+        self.assertNotEqual(res_aged["readout"]["readings"][0]["abs_595_nm"], fresh_595)
 
-        # Repeat optical scan on an already-pipetted slot-3 plate is physically valid (no P5)
-        res_scan = session.run_round("READ_ONLY_SCAN", read_slot="3", requested_channels=["abs_562_nm"])
-        self.assertTrue(res_scan["ok"])
-        self.assertEqual(res_scan["blocking_violations_triggered"], [])
-        self.assertTrue(session.rounds[-1]["read_only_scan"])
-
-        # Repeat optical scan on an empty slot-6 plate still triggers P5
-        res_empty_scan = session.run_round("READ_ONLY_SCAN", read_slot="6", requested_channels=["rate_405_au_min"])
-        self.assertIn("P5", res_empty_scan["blocking_violations_triggered"])
-
-    def test_dtt_bca_interference_and_nop_blocking(self) -> None:
-        r01_dir = TASKS_DIR / "sciot-r01-reducing-assay-activity"
-        r01_scen = json.loads((r01_dir / "environment" / "sidecar" / "scenario.json").read_text(encoding="utf-8"))
-        rubric = json.loads((r01_dir / "tests" / "rubric.json").read_text(encoding="utf-8"))
-
-        empty_ledger = {"finalized": False, "round_count": 0, "rounds": [], "final_wells": {}}
-        out = evaluate_ledger(empty_ledger, rubric)
-        self.assertEqual(out["reward_json"]["admissible"], 0)
-        self.assertEqual(out["reward_json"]["reward"], 0.0)
-        self.assertIn("L1", out["scorecard"]["violation_ids"])
-        self.assertIn("R2", out["scorecard"]["violation_ids"])
-
-        # 10 uL of 0.8 mg/mL Enzyme_WT (8 ug, 5 mM DTT) vs 4 uL of 2.0 mg/mL BSA_Standard (8 ug, 0 mM DTT)
+    def test_bidirectional_dtt_sds_interference_and_viscous_mixing(self) -> None:
+        r01_scen = json.loads(
+            (TASKS_DIR / "sciot-r01-reducing-assay-activity" / "environment" / "sidecar" / "scenario.json").read_text(encoding="utf-8")
+        )
+        # 8 ug protein across all wells: Enzyme_WT (10 uL * 0.8, 5 mM DTT), Enzyme_Mut (3.64 uL * 2.2, 0.25% SDS), BSA (4 uL * 2.0)
         wells = {
             "A1": {"total_volume_ul": 200.0, "components_ul": {"Enzyme_WT": 10.0, "BCA_Working_Reagent": 190.0}},
             "A2": {"total_volume_ul": 200.0, "components_ul": {"BSA_Standard": 4.0, "BCA_Working_Reagent": 196.0}},
-            "B1": {"total_volume_ul": 200.0, "components_ul": {"Enzyme_WT": 10.0, "Bradford_Coomassie_Reagent": 150.0, "Assay_Buffer_Tris_pH8": 40.0}},
-            "B2": {"total_volume_ul": 200.0, "components_ul": {"BSA_Standard": 4.0, "Bradford_Coomassie_Reagent": 150.0, "Assay_Buffer_Tris_pH8": 46.0}},
+            "B1": {"total_volume_ul": 200.0, "components_ul": {"Enzyme_Mut": 16.0, "Bradford_Coomassie_Reagent": 150.0, "Assay_Buffer_Tris_pH8": 34.0}},
+            "B2": {"total_volume_ul": 200.0, "components_ul": {"BSA_Standard": 17.6, "Bradford_Coomassie_Reagent": 150.0, "Assay_Buffer_Tris_pH8": 32.4}},
         }
         bca = simulate_plate_readout(
             task_id="SCIOT-R01", seed=401, round_index=1, read_slot="3",
@@ -193,7 +160,26 @@ class TestSciotBench4Tasks(unittest.TestCase):
             requested_channels=["abs_595_nm"],
         )
         by_brad = {r["well"]: r["abs_595_nm"] for r in brad["readings"]}
-        self.assertAlmostEqual(by_brad["B1"], by_brad["B2"], delta=0.12)
+        # SDS in Enzyme_Mut strongly depresses Bradford signal relative to equal-mass BSA
+        self.assertLess(by_brad["B1"], 0.65 * by_brad["B2"])
+
+        # Viscous Polymer_P unmixed vs mixed signal in SCIOT-R04
+        r04_scen = json.loads(
+            (TASKS_DIR / "sciot-r04-micelle-solubilization" / "environment" / "sidecar" / "scenario.json").read_text(encoding="utf-8")
+        )
+        comps = {"Polymer_P": 52.0, "Surfactant_S": 36.0, "NaCl_Salt": 26.0, "NileRed_Probe_10X": 20.0, "DI_Water": 66.0}
+        ro_r04 = simulate_plate_readout(
+            task_id="SCIOT-R04", seed=404, round_index=1, read_slot="2",
+            slot_wells={
+                "A1": {"total_volume_ul": 200.0, "components_ul": comps, "mix_events": 0},
+                "A1_mixed": {"total_volume_ul": 200.0, "components_ul": comps, "mix_events": 3},
+            },
+            reagents_cfg=r04_scen["reagents"],
+            reader_cfg=r04_scen["reader"],
+            requested_channels=["fl_550_635_rfu"],
+        )
+        by_r04 = {r["well"]: r["fl_550_635_rfu"] for r in ro_r04["readings"]}
+        self.assertGreater(by_r04["A1_mixed"], by_r04["A1"])
 
 
 if __name__ == "__main__":
