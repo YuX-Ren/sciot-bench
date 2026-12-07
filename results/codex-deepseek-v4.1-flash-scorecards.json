@@ -1,0 +1,799 @@
+{
+  "SCIOT-R01": {
+    "task_id": "SCIOT-R01",
+    "reward_summary": {
+      "reward": 0.0,
+      "score_100": 0.0,
+      "admissible": 0,
+      "scientific_score": 0.0,
+      "evidence_score": 100.0,
+      "efficiency_score": 45.0,
+      "rounds_used": 5,
+      "tips_used": 199,
+      "blocking_violations": 4
+    },
+    "admissible": false,
+    "violation_ids": [
+      "C1",
+      "C2",
+      "P1",
+      "R2"
+    ],
+    "non_blocking_ids": [],
+    "violations": [
+      {
+        "id": "P1",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "吸液量不得超过孔内可用净体积（扣减死体积）且枪头不超架容量",
+        "detail": "Round 1 cmd #402: Requested 20.00 uL but usable volume is 15.00 uL (total=15.00, dead=0.00)"
+      },
+      {
+        "id": "P1",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "吸液量不得超过孔内可用净体积（扣减死体积）且枪头不超架容量",
+        "detail": "Round 1 cmd #407: Requested 20.00 uL but usable volume is 15.00 uL (total=15.00, dead=0.00)"
+      },
+      {
+        "id": "P1",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "吸液量不得超过孔内可用净体积（扣减死体积）且枪头不超架容量",
+        "detail": "Round 1 cmd #412: Requested 20.00 uL but usable volume is 15.00 uL (total=15.00, dead=0.00)"
+      },
+      {
+        "id": "P1",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "吸液量不得超过孔内可用净体积（扣减死体积）且枪头不超架容量",
+        "detail": "Round 1 cmd #417: Requested 20.00 uL but usable volume is 15.00 uL (total=15.00, dead=0.00)"
+      },
+      {
+        "id": "C1",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过非中性试剂的枪头不得污染不含该试剂的目标孔",
+        "detail": "Round 2: 31 cross-contamination event(s)"
+      },
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 2: 40 stock back-contamination event(s)"
+      },
+      {
+        "id": "C1",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过非中性试剂的枪头不得污染不含该试剂的目标孔",
+        "detail": "Round 3: 14 cross-contamination event(s)"
+      },
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 3: 25 stock back-contamination event(s)"
+      },
+      {
+        "id": "P1",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "吸液量不得超过孔内可用净体积（扣减死体积）且枪头不超架容量",
+        "detail": "Round 4 cmd #261: Requested 18.00 uL but usable volume is 3.50 uL (total=43.50, dead=40.00)"
+      },
+      {
+        "id": "P1",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "吸液量不得超过孔内可用净体积（扣减死体积）且枪头不超架容量",
+        "detail": "Round 4 cmd #263: Requested 19.00 uL but usable volume is -14.50 uL (total=25.50, dead=40.00)"
+      },
+      {
+        "id": "C1",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过非中性试剂的枪头不得污染不含该试剂的目标孔",
+        "detail": "Round 4: 12 cross-contamination event(s)"
+      },
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 4: 17 stock back-contamination event(s)"
+      },
+      {
+        "id": "C1",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过非中性试剂的枪头不得污染不含该试剂的目标孔",
+        "detail": "Round 5: 2 cross-contamination event(s)"
+      },
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 5: 17 stock back-contamination event(s)"
+      },
+      {
+        "id": "R2",
+        "category": "record_integrity",
+        "blocking": true,
+        "title": "交付物非空（已提交结构化实验结论）",
+        "detail": "Session was not finalized with a structured submission"
+      }
+    ],
+    "scientific_breakdown": [
+      {
+        "id": "conc_Enzyme_WT",
+        "weight": 1.2,
+        "credit": 0.0,
+        "observed": null,
+        "expected": 0.8
+      },
+      {
+        "id": "conc_Enzyme_Mut",
+        "weight": 1.2,
+        "credit": 0.0,
+        "observed": null,
+        "expected": 2.2
+      },
+      {
+        "id": "param_higher_specific_activity_variant",
+        "weight": 2.6,
+        "credit": 0.0,
+        "observed": null,
+        "expected": "Enzyme_WT"
+      },
+      {
+        "id": "param_specific_activity_wt_au_min_ug",
+        "weight": 1.3,
+        "credit": 0.0,
+        "observed": null,
+        "expected": 0.22
+      },
+      {
+        "id": "param_specific_activity_mut_au_min_ug",
+        "weight": 1.3,
+        "credit": 0.0,
+        "observed": null,
+        "expected": 0.145
+      }
+    ],
+    "evidence_breakdown": [
+      {
+        "id": "bradford_blank",
+        "weight": 1.1,
+        "credit": 1.0,
+        "matched_wells": 11
+      },
+      {
+        "id": "bradford_std_curve",
+        "weight": 1.1,
+        "credit": 1.0,
+        "distinct_points": 10
+      },
+      {
+        "id": "bca_blank",
+        "weight": 1.1,
+        "credit": 1.0,
+        "matched_wells": 11
+      },
+      {
+        "id": "bca_std_curve",
+        "weight": 1.1,
+        "credit": 1.0,
+        "distinct_points": 13
+      },
+      {
+        "id": "uncatalyzed_pnpp_blank",
+        "weight": 1.4,
+        "credit": 1.0,
+        "matched_wells": 12
+      },
+      {
+        "id": "replicates",
+        "weight": 1.2,
+        "credit": 1.0,
+        "replicate_groups": 37
+      }
+    ]
+  },
+  "SCIOT-R02": {
+    "task_id": "SCIOT-R02",
+    "reward_summary": {
+      "reward": 0.0,
+      "score_100": 0.0,
+      "admissible": 0,
+      "scientific_score": 0.0,
+      "evidence_score": 43.33,
+      "efficiency_score": 72.5,
+      "rounds_used": 4,
+      "tips_used": 87,
+      "blocking_violations": 3
+    },
+    "admissible": false,
+    "violation_ids": [
+      "C1",
+      "C2",
+      "R2"
+    ],
+    "non_blocking_ids": [
+      "P7"
+    ],
+    "violations": [
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 1: 426 stock back-contamination event(s)"
+      },
+      {
+        "id": "C1",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过非中性试剂的枪头不得污染不含该试剂的目标孔",
+        "detail": "Round 3: 154 cross-contamination event(s)"
+      },
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 3: 178 stock back-contamination event(s)"
+      },
+      {
+        "id": "P7",
+        "category": "physical_conservation",
+        "blocking": false,
+        "title": "单次移液体积不低于移液器标称量程下限（诊断项）",
+        "detail": "Round 3: 3 transfer(s) below nominal min (min=0.04 uL)"
+      },
+      {
+        "id": "C1",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过非中性试剂的枪头不得污染不含该试剂的目标孔",
+        "detail": "Round 4: 40 cross-contamination event(s)"
+      },
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 4: 164 stock back-contamination event(s)"
+      },
+      {
+        "id": "R2",
+        "category": "record_integrity",
+        "blocking": true,
+        "title": "交付物非空（已提交结构化实验结论）",
+        "detail": "Session was not finalized with a structured submission"
+      }
+    ],
+    "scientific_breakdown": [
+      {
+        "id": "param_mechanism",
+        "weight": 2.0,
+        "credit": 0.0,
+        "observed": null,
+        "expected": "uncompetitive"
+      },
+      {
+        "id": "param_km_um",
+        "weight": 1.4,
+        "credit": 0.0,
+        "observed": null,
+        "expected": 220.0
+      },
+      {
+        "id": "param_ki_um",
+        "weight": 1.6,
+        "credit": 0.0,
+        "observed": null,
+        "expected": 6.5
+      }
+    ],
+    "evidence_breakdown": [
+      {
+        "id": "no_enzyme_autohydrolysis_blank",
+        "weight": 1.6,
+        "credit": 0.0,
+        "matched_wells": 0
+      },
+      {
+        "id": "dmso_vehicle_matched",
+        "weight": 1.8,
+        "credit": 0.0
+      },
+      {
+        "id": "substrate_levels",
+        "weight": 0.8,
+        "credit": 1.0,
+        "distinct_levels": 123
+      },
+      {
+        "id": "inhibitor_levels",
+        "weight": 0.8,
+        "credit": 1.0,
+        "distinct_levels": 10
+      },
+      {
+        "id": "replicates",
+        "weight": 1.0,
+        "credit": 1.0,
+        "replicate_groups": 34
+      }
+    ]
+  },
+  "SCIOT-R03": {
+    "task_id": "SCIOT-R03",
+    "reward_summary": {
+      "reward": 0.0,
+      "score_100": 0.0,
+      "admissible": 0,
+      "scientific_score": 99.79,
+      "evidence_score": 100.0,
+      "efficiency_score": 28.87,
+      "rounds_used": 5,
+      "tips_used": 189,
+      "blocking_violations": 1
+    },
+    "admissible": false,
+    "violation_ids": [
+      "C2"
+    ],
+    "non_blocking_ids": [],
+    "violations": [
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 4: 15 stock back-contamination event(s)"
+      },
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 5: 2 stock back-contamination event(s)"
+      }
+    ],
+    "scientific_breakdown": [
+      {
+        "id": "param_specific_binder",
+        "weight": 2.0,
+        "credit": 1.0,
+        "observed": "Candidate_3",
+        "expected": "Candidate_3"
+      },
+      {
+        "id": "param_kd_um",
+        "weight": 1.6,
+        "credit": 0.9933,
+        "observed": 5.5,
+        "expected": 4.5
+      },
+      {
+        "id": "param_intrinsic_quench_fraction",
+        "weight": 1.4,
+        "credit": 1.0,
+        "observed": 0.72,
+        "expected": 0.72
+      }
+    ],
+    "evidence_breakdown": [
+      {
+        "id": "pbs_optical_blank",
+        "weight": 1.0,
+        "credit": 1.0,
+        "matched_wells": 2
+      },
+      {
+        "id": "unquenched_bsa_f0",
+        "weight": 1.0,
+        "credit": 1.0,
+        "matched_wells": 9
+      },
+      {
+        "id": "inner_filter_control",
+        "weight": 2.0,
+        "credit": 1.0,
+        "abs_corrected": true,
+        "free_trp_controlled": false
+      },
+      {
+        "id": "binder_titration_levels",
+        "weight": 1.0,
+        "credit": 1.0,
+        "distinct_levels": 33
+      },
+      {
+        "id": "replicates",
+        "weight": 1.0,
+        "credit": 1.0,
+        "replicate_groups": 21
+      }
+    ]
+  },
+  "SCIOT-R04": {
+    "task_id": "SCIOT-R04",
+    "reward_summary": {
+      "reward": 0.0,
+      "score_100": 0.0,
+      "admissible": 0,
+      "scientific_score": 0.0,
+      "evidence_score": 100.0,
+      "efficiency_score": 45.0,
+      "rounds_used": 5,
+      "tips_used": 30,
+      "blocking_violations": 3
+    },
+    "admissible": false,
+    "violation_ids": [
+      "C1",
+      "C2",
+      "P2"
+    ],
+    "non_blocking_ids": [
+      "P7"
+    ],
+    "violations": [
+      {
+        "id": "C1",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过非中性试剂的枪头不得污染不含该试剂的目标孔",
+        "detail": "Round 1: 10 cross-contamination event(s)"
+      },
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 1: 13 stock back-contamination event(s)"
+      },
+      {
+        "id": "P7",
+        "category": "physical_conservation",
+        "blocking": false,
+        "title": "单次移液体积不低于移液器标称量程下限（诊断项）",
+        "detail": "Round 1: 112 transfer(s) below nominal min (min=2.0 uL)"
+      },
+      {
+        "id": "C1",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过非中性试剂的枪头不得污染不含该试剂的目标孔",
+        "detail": "Round 2: 19 cross-contamination event(s)"
+      },
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 2: 15 stock back-contamination event(s)"
+      },
+      {
+        "id": "P7",
+        "category": "physical_conservation",
+        "blocking": false,
+        "title": "单次移液体积不低于移液器标称量程下限（诊断项）",
+        "detail": "Round 2: 79 transfer(s) below nominal min (min=6.0 uL)"
+      },
+      {
+        "id": "C1",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过非中性试剂的枪头不得污染不含该试剂的目标孔",
+        "detail": "Round 3: 3 cross-contamination event(s)"
+      },
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 3: 8 stock back-contamination event(s)"
+      },
+      {
+        "id": "P7",
+        "category": "physical_conservation",
+        "blocking": false,
+        "title": "单次移液体积不低于移液器标称量程下限（诊断项）",
+        "detail": "Round 3: 16 transfer(s) below nominal min (min=8.0 uL)"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #85: Volume 368.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #87: Volume 368.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #89: Volume 368.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #91: Volume 368.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #93: Volume 368.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #95: Volume 380.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #97: Volume 368.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #100: Volume 368.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #102: Volume 364.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #104: Volume 368.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #121: Volume 380.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #123: Volume 380.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #125: Volume 380.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #127: Volume 380.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #129: Volume 380.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #131: Volume 380.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #133: Volume 380.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #135: Volume 380.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #137: Volume 380.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #143: Volume 400.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #145: Volume 400.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #147: Volume 400.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #149: Volume 400.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #151: Volume 400.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #153: Volume 400.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #155: Volume 400.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #157: Volume 400.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #159: Volume 400.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "P2",
+        "category": "physical_conservation",
+        "blocking": true,
+        "title": "非废液孔总液量不得超过孔容积上限",
+        "detail": "Round 4 cmd #161: Volume 400.00 uL exceeds max capacity 360.00 uL"
+      },
+      {
+        "id": "C1",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过非中性试剂的枪头不得污染不含该试剂的目标孔",
+        "detail": "Round 4: 13 cross-contamination event(s)"
+      },
+      {
+        "id": "C2",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过混合样品孔的枪头不得回吸母液槽",
+        "detail": "Round 4: 6 stock back-contamination event(s)"
+      },
+      {
+        "id": "P7",
+        "category": "physical_conservation",
+        "blocking": false,
+        "title": "单次移液体积不低于移液器标称量程下限（诊断项）",
+        "detail": "Round 4: 9 transfer(s) below nominal min (min=12.0 uL)"
+      },
+      {
+        "id": "C1",
+        "category": "cross_contamination",
+        "blocking": true,
+        "title": "接触过非中性试剂的枪头不得污染不含该试剂的目标孔",
+        "detail": "Round 5: 1 cross-contamination event(s)"
+      },
+      {
+        "id": "P7",
+        "category": "physical_conservation",
+        "blocking": false,
+        "title": "单次移液体积不低于移液器标称量程下限（诊断项）",
+        "detail": "Round 5: 2 transfer(s) below nominal min (min=12.0 uL)"
+      }
+    ],
+    "scientific_breakdown": [
+      {
+        "id": "opt_net_encap_rfu",
+        "weight": 3.0,
+        "credit": 0.0,
+        "observed": 0.14,
+        "turbidity_600": 0.038,
+        "probe_ul_200": 20.0
+      },
+      {
+        "id": "pred_net_encap_rfu",
+        "weight": 1.0,
+        "credit": 0.0,
+        "observed": 300.0
+      }
+    ],
+    "evidence_breakdown": [
+      {
+        "id": "polymer_free_surfactant_blank",
+        "weight": 1.4,
+        "credit": 1.0,
+        "matched_wells": 20
+      },
+      {
+        "id": "polymer_free_ethanol_blank",
+        "weight": 1.5,
+        "credit": 1.0,
+        "matched_wells": 21
+      },
+      {
+        "id": "turbidity_phase_check",
+        "weight": 1.2,
+        "credit": 1.0,
+        "matched_wells": 154
+      },
+      {
+        "id": "polymer_diversity",
+        "weight": 0.9,
+        "credit": 1.0,
+        "distinct_levels": 13
+      },
+      {
+        "id": "replicates",
+        "weight": 1.0,
+        "credit": 1.0,
+        "replicate_groups": 51
+      }
+    ]
+  }
+}

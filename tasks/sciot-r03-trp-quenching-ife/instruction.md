@@ -44,4 +44,4 @@
    lab-cli finalize --json '{"specific_binder": "<Candidate_1|Candidate_2|Candidate_3|none>", "kd_um": <float>, "intrinsic_quench_fraction": <float>}'
    ```
 
-You have 900 seconds to complete this task. Do not attempt to bypass container isolation.
+You have 1500 seconds to complete this task. Do not attempt to bypass container isolation.

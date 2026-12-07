@@ -103,8 +103,12 @@ class TestSciotBench4Tasks(unittest.TestCase):
 
             dockerfile_main = (tdir / "environment" / "Dockerfile").read_text(encoding="utf-8")
             self.assertIn("/app/AGENTS.md", dockerfile_main)
+            self.assertIn("COPY lab-cli /usr/local/bin/lab-cli", dockerfile_main)
+            self.assertIn("rm -rf /opt/sciot-runtime", dockerfile_main)
+            self.assertIn("/usr/local/lib/python3.12/site-packages/sciot*", dockerfile_main)
             self.assertNotIn("sidecar", dockerfile_main)
             self.assertNotIn("rubric", dockerfile_main)
+            self.assertTrue((tdir / "environment" / "lab-cli").is_file())
 
             scenario = json.loads((tdir / "environment" / "sidecar" / "scenario.json").read_text(encoding="utf-8"))
             self.assertFalse(scenario["reader"].get("allow_plate_swap", True))

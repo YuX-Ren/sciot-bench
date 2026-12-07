@@ -1,0 +1,135 @@
+{
+  "stats": {
+    "n_completed_trials": 4,
+    "n_errored_trials": 2,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "evals": {
+      "codex__deepseek-v4.1-flash__tasks": {
+        "n_trials": 4,
+        "n_errors": 2,
+        "metrics": [
+          {
+            "admissible": 0.0,
+            "blocking_violations": 2.75,
+            "efficiency_score": 47.8425,
+            "evidence_score": 85.8325,
+            "reward": 0.0,
+            "rounds_used": 4.75,
+            "scientific_score": 24.9475,
+            "score_100": 0.0,
+            "tips_used": 126.25
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {
+          "reward": {
+            "0.0": [
+              "sciot-r01-reducing-assay-activit__AUoJybz",
+              "sciot-r02-kinetics-vehicle-inhib__4Mh8Jhb",
+              "sciot-r03-trp-quenching-ife__kSbgkA5",
+              "sciot-r04-micelle-solubilization__DD7MYvJ"
+            ]
+          },
+          "score_100": {
+            "0.0": [
+              "sciot-r01-reducing-assay-activit__AUoJybz",
+              "sciot-r02-kinetics-vehicle-inhib__4Mh8Jhb",
+              "sciot-r03-trp-quenching-ife__kSbgkA5",
+              "sciot-r04-micelle-solubilization__DD7MYvJ"
+            ]
+          },
+          "admissible": {
+            "0": [
+              "sciot-r01-reducing-assay-activit__AUoJybz",
+              "sciot-r02-kinetics-vehicle-inhib__4Mh8Jhb",
+              "sciot-r03-trp-quenching-ife__kSbgkA5",
+              "sciot-r04-micelle-solubilization__DD7MYvJ"
+            ]
+          },
+          "scientific_score": {
+            "0.0": [
+              "sciot-r01-reducing-assay-activit__AUoJybz",
+              "sciot-r02-kinetics-vehicle-inhib__4Mh8Jhb",
+              "sciot-r04-micelle-solubilization__DD7MYvJ"
+            ],
+            "99.79": [
+              "sciot-r03-trp-quenching-ife__kSbgkA5"
+            ]
+          },
+          "evidence_score": {
+            "100.0": [
+              "sciot-r01-reducing-assay-activit__AUoJybz",
+              "sciot-r03-trp-quenching-ife__kSbgkA5",
+              "sciot-r04-micelle-solubilization__DD7MYvJ"
+            ],
+            "43.33": [
+              "sciot-r02-kinetics-vehicle-inhib__4Mh8Jhb"
+            ]
+          },
+          "efficiency_score": {
+            "45.0": [
+              "sciot-r01-reducing-assay-activit__AUoJybz",
+              "sciot-r04-micelle-solubilization__DD7MYvJ"
+            ],
+            "72.5": [
+              "sciot-r02-kinetics-vehicle-inhib__4Mh8Jhb"
+            ],
+            "28.87": [
+              "sciot-r03-trp-quenching-ife__kSbgkA5"
+            ]
+          },
+          "rounds_used": {
+            "5": [
+              "sciot-r01-reducing-assay-activit__AUoJybz",
+              "sciot-r03-trp-quenching-ife__kSbgkA5",
+              "sciot-r04-micelle-solubilization__DD7MYvJ"
+            ],
+            "4": [
+              "sciot-r02-kinetics-vehicle-inhib__4Mh8Jhb"
+            ]
+          },
+          "tips_used": {
+            "199": [
+              "sciot-r01-reducing-assay-activit__AUoJybz"
+            ],
+            "87": [
+              "sciot-r02-kinetics-vehicle-inhib__4Mh8Jhb"
+            ],
+            "189": [
+              "sciot-r03-trp-quenching-ife__kSbgkA5"
+            ],
+            "30": [
+              "sciot-r04-micelle-solubilization__DD7MYvJ"
+            ]
+          },
+          "blocking_violations": {
+            "4": [
+              "sciot-r01-reducing-assay-activit__AUoJybz"
+            ],
+            "3": [
+              "sciot-r02-kinetics-vehicle-inhib__4Mh8Jhb",
+              "sciot-r04-micelle-solubilization__DD7MYvJ"
+            ],
+            "1": [
+              "sciot-r03-trp-quenching-ife__kSbgkA5"
+            ]
+          }
+        },
+        "exception_stats": {
+          "AgentTimeoutError": [
+            "sciot-r01-reducing-assay-activit__AUoJybz",
+            "sciot-r02-kinetics-vehicle-inhib__4Mh8Jhb"
+          ]
+        }
+      }
+    },
+    "n_input_tokens": 11016020,
+    "n_cache_tokens": 10160384,
+    "n_output_tokens": 541610,
+    "cost_usd": null
+  },
+  "n_total_trials": 4
+}

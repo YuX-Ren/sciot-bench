@@ -139,7 +139,7 @@ def _render_instruction_md(spec: Dict[str, Any], pub_deck: Dict[str, Any]) -> st
    lab-cli finalize --json '{spec["submission_schema_doc"]}'
    ```
 
-You have 900 seconds to complete this task. Do not attempt to bypass container isolation.
+You have 1500 seconds to complete this task. Do not attempt to bypass container isolation.
 """
 
 
@@ -162,7 +162,7 @@ domain = "{spec['domain']}"
 difficulty = "hard"
 
 [agent]
-timeout_sec = 900.0
+timeout_sec = 1500.0
 
 [environment]
 network_mode = "no-network"
@@ -237,13 +237,21 @@ def generate_all(out_root: Path) -> List[Path]:
             dst_file.parent.mkdir(parents=True, exist_ok=True)
             dst_file.write_text(text, encoding="utf-8")
 
+        cli_src = (ROOT / "sciot_bench" / "lab" / "cli_client.py").read_text(encoding="utf-8")
+        _write_executable(env_dir / "lab-cli", "#!/usr/bin/env python3\n" + cli_src)
+
         (env_dir / "Dockerfile").write_text(
             f"FROM {BASE_IMAGE}\n"
             "WORKDIR /app\n"
             "COPY public/ /app/\n"
+            "COPY lab-cli /usr/local/bin/lab-cli\n"
             "COPY labscriptai-data/ /var/lib/labscriptai-plugin-data/\n"
             "COPY labscriptai-data/ /root/.local/share/labscriptai-ot/\n"
-            "RUN ln -sf /opt/labscriptai-ot/AGENTS.md /app/AGENTS.md \\\n"
+            "RUN chmod 755 /usr/local/bin/lab-cli \\\n"
+            "    && rm -rf /opt/sciot-runtime \\\n"
+            "              /usr/local/lib/python3.12/site-packages/sciot* \\\n"
+            "              /usr/local/bin/sciot-* \\\n"
+            "    && ln -sf /opt/labscriptai-ot/AGENTS.md /app/AGENTS.md \\\n"
             "    && ln -sf /opt/labscriptai-ot/policy /app/policy \\\n"
             "    && ln -sf /opt/labscriptai-ot/rules /app/rules \\\n"
             "    && chmod -R 777 /var/lib/labscriptai-plugin-data /root/.local/share/labscriptai-ot\n",

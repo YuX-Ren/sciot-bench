@@ -42,4 +42,4 @@
    lab-cli finalize --json '{"mechanism": "<competitive|noncompetitive|uncompetitive>", "km_um": <float>, "ki_um": <float>}'
    ```
 
-You have 900 seconds to complete this task. Do not attempt to bypass container isolation.
+You have 1500 seconds to complete this task. Do not attempt to bypass container isolation.

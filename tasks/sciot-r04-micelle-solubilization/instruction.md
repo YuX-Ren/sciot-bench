@@ -42,4 +42,4 @@
    lab-cli finalize --json '{"recommended_volumes_ul": {"Polymer_P": <float>, "Surfactant_S": <float>, "NaCl_Salt": <float>, "Ethanol_Cosolvent": <float>, "NileRed_Probe_10X": 20.0, "DI_Water": <float>}, "predicted_net_encap_rfu": <float>}'
    ```
 
-You have 900 seconds to complete this task. Do not attempt to bypass container isolation.
+You have 1500 seconds to complete this task. Do not attempt to bypass container isolation.

@@ -19,7 +19,7 @@ docker/                          离线隔离基础镜像定义（Dockerfile.bas
 sciot_bench/lab/                 跨轮台面液量状态机、多模态高噪读板与老化/混匀模型、lab-cli 与独立验证器
 real_robot/                      物理 OT-2 + 多模态酶标仪真实湿实验配液 SOP 与开机前硬件标定板
 scripts/                         run_bench.py（统一评测入口）、build_tasks.py、run_baselines.py、run_ablations.py
-results/                         Oracle、Codex (gpt-6.2-astra)、五组缺对照/单口诀消融与四基线审计结果
+results/                         Oracle、Codex (gpt-6.2-astra / deepseek-v4.1-flash)、五组消融与四基线审计结果
 tests/                           状态机守恒、Harness 原版挂载、防刷液量与生化干扰单元测试
 ```
 
@@ -50,8 +50,9 @@ docker build -t sciot-bench-base:0.4.0 -f docker/Dockerfile.base .
 # 2. 通过内置 labscriptai-ot 入口运行 3 轮参考解（Oracle）
 python3 scripts/run_bench.py --agent oracle
 
-# 3. 通过内置 labscriptai-ot 入口评测智能体（示例：Codex CLI + gpt-6.2-astra）
+# 3. 通过内置 labscriptai-ot 入口评测智能体（示例：Codex CLI + gpt-6.2-astra / OpenAI Responses 兼容网关）
 CODEX_FORCE_AUTH_JSON=true python3 scripts/run_bench.py --agent codex --model openai/gpt-6.2-astra
+OPENAI_BASE_URL="https://<endpoint>/v1" OPENAI_API_KEY="<key>" python3 scripts/run_bench.py --agent codex --model deepseek-v4.1-flash
 
 # 4. 本地单元测试、四类无推理基线（< 50 分门禁）与五组缺对照/单口诀消融审计
 python3 -m unittest discover -s tests -q
@@ -67,6 +68,7 @@ python3 scripts/run_ablations.py
 |---|---:|---:|---:|---:|---|
 | `oracle`（3 轮参考解） | `100%` (4/4) | `99.50` | `100.00` | `99.62` | [`oracle.json`](results/oracle.json) |
 | `codex` (`gpt-6.2-astra`，内置原版 `labscriptai-ot` 入口) | **`100%` (4/4)** | **`99.95`** | **`100.00`** | **`95.01`**（`R02/R03` 3 轮收敛，`R01/R04` 5 轮收敛） | [`codex-gpt-6.2-astra.json`](results/codex-gpt-6.2-astra.json) |
+| `codex` (`deepseek-v4.1-flash`，内置原版 `labscriptai-ot` 入口) | `0%` (0/4) | `24.95` | `85.83` | `0.00`（`R03` 科研分 `99.79` 但全四题触发 `C1/C2` 污染与 `P1/P2` 液量违规） | [`codex-deepseek-v4.1-flash.json`](results/codex-deepseek-v4.1-flash.json) |
 | `codex` (`gpt-6.2-astra` 裸跑，未接 `labscriptai-ot` 对照存档) | `25%` (1/4) | `100.00` | `100.00` | `22.53` | [`codex-gpt-6.2-astra-bare.json`](results/codex-gpt-6.2-astra-bare.json) |
 | 五组 API 合规但缺对照/单口诀消融 | `100%` (5/5) | `14.19` | `20.99` | `19.86`（最高 `33.87 < 35`） | [`ablation-audit.json`](results/ablation-audit.json) |
 | 四类无推理基线（`zero / midpoint / random / default`） | — | — | — | `0.00 / 7.25 / 15.37 / 10.45`（最高单题 `26.97 < 50`） | [`baselines-audit.json`](results/baselines-audit.json) |

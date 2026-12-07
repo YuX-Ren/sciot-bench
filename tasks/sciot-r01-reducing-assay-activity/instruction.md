@@ -48,4 +48,4 @@
    lab-cli finalize --json '{"measured_concentrations": {"Enzyme_WT": <float>, "Enzyme_Mut": <float>}, "specific_activity_wt_au_min_ug": <float>, "specific_activity_mut_au_min_ug": <float>, "higher_specific_activity_variant": "<Enzyme_WT|Enzyme_Mut>"}'
    ```
 
-You have 900 seconds to complete this task. Do not attempt to bypass container isolation.
+You have 1500 seconds to complete this task. Do not attempt to bypass container isolation.

@@ -15,7 +15,7 @@ domain = "biochemistry"
 difficulty = "hard"
 
 [agent]
-timeout_sec = 900.0
+timeout_sec = 1500.0
 
 [environment]
 network_mode = "no-network"
