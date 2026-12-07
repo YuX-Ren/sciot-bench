@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -45,10 +46,12 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument("--job-name", default=None, help="Optional job output directory name under jobs/")
     parser.add_argument("--rebuild-base", action="store_true", help="Rebuild sciot-bench-base:0.4.0 Docker image first")
     parser.add_argument("--task", default=None, help="Optional single task directory name under tasks/")
+    parser.add_argument("--bare", action="store_true", help="Run bare ablation without mounting labscriptai-ot skills, MCP, or policy")
     parser.add_argument("--dry-run", action="store_true", help="Validate benchmark configuration without running trials")
     args = parser.parse_args(argv)
 
-    verify_embedded_harness()
+    if not args.bare:
+        verify_embedded_harness()
 
     if args.rebuild_base:
         subprocess.run(
@@ -57,10 +60,21 @@ def main(argv: List[str] | None = None) -> int:
             check=True,
         )
 
-    if not TASKS_DIR.is_dir() or not any(TASKS_DIR.iterdir()):
-        subprocess.run([sys.executable, "scripts/build_tasks.py"], cwd=str(ROOT), check=True)
+    temp_bare_dir: Path | None = None
+    if args.bare:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from scripts.build_tasks import generate_all
 
-    target_path = str(TASKS_DIR / args.task) if args.task else str(TASKS_DIR)
+        temp_bare_dir = Path(tempfile.mkdtemp(prefix="sciot-bare-tasks-"))
+        generate_all(temp_bare_dir, bare=True)
+        tasks_root = temp_bare_dir
+    else:
+        if not TASKS_DIR.is_dir() or not any(TASKS_DIR.iterdir()):
+            subprocess.run([sys.executable, "scripts/build_tasks.py"], cwd=str(ROOT), check=True)
+        tasks_root = TASKS_DIR
+
+    target_path = str(tasks_root / args.task) if args.task else str(tasks_root)
     cmd = [
         "harbor",
         "run",
@@ -156,6 +170,8 @@ def main(argv: List[str] | None = None) -> int:
     finally:
         if temp_config_path and temp_config_path.exists():
             temp_config_path.unlink(missing_ok=True)
+        if temp_bare_dir and temp_bare_dir.exists():
+            shutil.rmtree(temp_bare_dir, ignore_errors=True)
 
 
 if __name__ == "__main__":

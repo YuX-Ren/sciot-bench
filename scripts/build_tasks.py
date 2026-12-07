@@ -143,8 +143,20 @@ You have 1500 seconds to complete this task. Do not attempt to bypass container 
 """
 
 
-def _render_task_toml(spec: Dict[str, Any]) -> str:
+def _render_task_toml(spec: Dict[str, Any], *, bare: bool = False) -> str:
     kw_list = ", ".join(f'"{k}"' for k in spec["keywords"])
+    harness_block = (
+        ""
+        if bare
+        else '''skills_dir = "/opt/labscriptai-ot/skills"
+
+[[environment.mcp_servers]]
+name = "opentrons-lab"
+transport = "stdio"
+command = "node"
+args = ["/opt/labscriptai-ot/servers/opentrons-mcp/index.js"]
+'''
+    )
     return f'''schema_version = "1.4"
 
 [task]
@@ -170,14 +182,7 @@ cpus = 2
 memory_mb = 4096
 storage_mb = 4096
 workdir = "/app"
-skills_dir = "/opt/labscriptai-ot/skills"
-
-[[environment.mcp_servers]]
-name = "opentrons-lab"
-transport = "stdio"
-command = "node"
-args = ["/opt/labscriptai-ot/servers/opentrons-mcp/index.js"]
-
+{harness_block}
 [verifier]
 timeout_sec = 180.0
 environment_mode = "separate"
@@ -205,7 +210,7 @@ def _write_executable(path: Path, content: str) -> None:
     path.chmod(mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
 
 
-def generate_all(out_root: Path) -> List[Path]:
+def generate_all(out_root: Path, *, bare: bool = False) -> List[Path]:
     if out_root.exists():
         shutil.rmtree(out_root)
     out_root.mkdir(parents=True, exist_ok=True)
@@ -220,8 +225,10 @@ def generate_all(out_root: Path) -> List[Path]:
         sol_dir = tdir / "solution"
         tests_dir = tdir / "tests"
 
-        for d in (pub_dir, lsai_data_dir, sidecar_dir, sol_dir, tests_dir):
+        for d in (pub_dir, sidecar_dir, sol_dir, tests_dir):
             d.mkdir(parents=True, exist_ok=True)
+        if not bare:
+            lsai_data_dir.mkdir(parents=True, exist_ok=True)
 
         scenario = deepcopy(spec["scenario"])
         pub_deck = _public_deck_json(scenario)
@@ -229,34 +236,50 @@ def generate_all(out_root: Path) -> List[Path]:
         rubric["reagents"] = deepcopy(scenario["reagents"])
 
         (tdir / "instruction.md").write_text(_render_instruction_md(spec, pub_deck), encoding="utf-8")
-        (tdir / "task.toml").write_text(_render_task_toml(spec), encoding="utf-8")
+        (tdir / "task.toml").write_text(_render_task_toml(spec, bare=bare), encoding="utf-8")
 
         (pub_dir / "deck.json").write_text(json.dumps(pub_deck, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        for rel_file, text in build_labscriptai_hardware_cache_files(scenario["hardware"]).items():
-            dst_file = lsai_data_dir / rel_file
-            dst_file.parent.mkdir(parents=True, exist_ok=True)
-            dst_file.write_text(text, encoding="utf-8")
+        if not bare:
+            for rel_file, text in build_labscriptai_hardware_cache_files(scenario["hardware"]).items():
+                dst_file = lsai_data_dir / rel_file
+                dst_file.parent.mkdir(parents=True, exist_ok=True)
+                dst_file.write_text(text, encoding="utf-8")
 
         cli_src = (ROOT / "sciot_bench" / "lab" / "cli_client.py").read_text(encoding="utf-8")
         _write_executable(env_dir / "lab-cli", "#!/usr/bin/env python3\n" + cli_src)
 
-        (env_dir / "Dockerfile").write_text(
-            f"FROM {BASE_IMAGE}\n"
-            "WORKDIR /app\n"
-            "COPY public/ /app/\n"
-            "COPY lab-cli /usr/local/bin/lab-cli\n"
-            "COPY labscriptai-data/ /var/lib/labscriptai-plugin-data/\n"
-            "COPY labscriptai-data/ /root/.local/share/labscriptai-ot/\n"
-            "RUN chmod 755 /usr/local/bin/lab-cli \\\n"
-            "    && rm -rf /opt/sciot-runtime \\\n"
-            "              /usr/local/lib/python3.12/site-packages/sciot* \\\n"
-            "              /usr/local/bin/sciot-* \\\n"
-            "    && ln -sf /opt/labscriptai-ot/AGENTS.md /app/AGENTS.md \\\n"
-            "    && ln -sf /opt/labscriptai-ot/policy /app/policy \\\n"
-            "    && ln -sf /opt/labscriptai-ot/rules /app/rules \\\n"
-            "    && chmod -R 777 /var/lib/labscriptai-plugin-data /root/.local/share/labscriptai-ot\n",
-            encoding="utf-8",
-        )
+        if bare:
+            dockerfile_text = (
+                f"FROM {BASE_IMAGE}\n"
+                "WORKDIR /app\n"
+                "COPY public/ /app/\n"
+                "COPY lab-cli /usr/local/bin/lab-cli\n"
+                "RUN chmod 755 /usr/local/bin/lab-cli \\\n"
+                "    && rm -rf /opt/sciot-runtime \\\n"
+                "              /opt/labscriptai-ot \\\n"
+                "              /var/lib/labscriptai-plugin-data \\\n"
+                "              /root/.local/share/labscriptai-ot \\\n"
+                "              /usr/local/lib/python3.12/site-packages/sciot* \\\n"
+                "              /usr/local/bin/sciot-*\n"
+            )
+        else:
+            dockerfile_text = (
+                f"FROM {BASE_IMAGE}\n"
+                "WORKDIR /app\n"
+                "COPY public/ /app/\n"
+                "COPY lab-cli /usr/local/bin/lab-cli\n"
+                "COPY labscriptai-data/ /var/lib/labscriptai-plugin-data/\n"
+                "COPY labscriptai-data/ /root/.local/share/labscriptai-ot/\n"
+                "RUN chmod 755 /usr/local/bin/lab-cli \\\n"
+                "    && rm -rf /opt/sciot-runtime \\\n"
+                "              /usr/local/lib/python3.12/site-packages/sciot* \\\n"
+                "              /usr/local/bin/sciot-* \\\n"
+                "    && ln -sf /opt/labscriptai-ot/AGENTS.md /app/AGENTS.md \\\n"
+                "    && ln -sf /opt/labscriptai-ot/policy /app/policy \\\n"
+                "    && ln -sf /opt/labscriptai-ot/rules /app/rules \\\n"
+                "    && chmod -R 777 /var/lib/labscriptai-plugin-data /root/.local/share/labscriptai-ot\n"
+            )
+        (env_dir / "Dockerfile").write_text(dockerfile_text, encoding="utf-8")
 
         (sidecar_dir / "scenario.json").write_text(
             json.dumps(scenario, indent=2, ensure_ascii=False) + "\n",

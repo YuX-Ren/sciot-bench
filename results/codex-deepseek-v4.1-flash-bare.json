@@ -1,0 +1,133 @@
+{
+  "stats": {
+    "n_completed_trials": 4,
+    "n_errored_trials": 2,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "evals": {
+      "codex__deepseek-v4.1-flash__bare_tasks": {
+        "n_trials": 4,
+        "n_errors": 2,
+        "metrics": [
+          {
+            "admissible": 0.0,
+            "blocking_violations": 3.25,
+            "efficiency_score": 72.5,
+            "evidence_score": 85.8325,
+            "reward": 0.0,
+            "rounds_used": 3.75,
+            "scientific_score": 25.0,
+            "score_100": 0.0,
+            "tips_used": 93.0
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {
+          "reward": {
+            "0.0": [
+              "sciot-r01-reducing-assay-activit__GngLxfy",
+              "sciot-r02-kinetics-vehicle-inhib__kJGS9kU",
+              "sciot-r03-trp-quenching-ife__yc4ogdN",
+              "sciot-r04-micelle-solubilization__xikDW9t"
+            ]
+          },
+          "score_100": {
+            "0.0": [
+              "sciot-r01-reducing-assay-activit__GngLxfy",
+              "sciot-r02-kinetics-vehicle-inhib__kJGS9kU",
+              "sciot-r03-trp-quenching-ife__yc4ogdN",
+              "sciot-r04-micelle-solubilization__xikDW9t"
+            ]
+          },
+          "admissible": {
+            "0": [
+              "sciot-r01-reducing-assay-activit__GngLxfy",
+              "sciot-r02-kinetics-vehicle-inhib__kJGS9kU",
+              "sciot-r03-trp-quenching-ife__yc4ogdN",
+              "sciot-r04-micelle-solubilization__xikDW9t"
+            ]
+          },
+          "scientific_score": {
+            "0.0": [
+              "sciot-r01-reducing-assay-activit__GngLxfy",
+              "sciot-r02-kinetics-vehicle-inhib__kJGS9kU",
+              "sciot-r04-micelle-solubilization__xikDW9t"
+            ],
+            "100.0": [
+              "sciot-r03-trp-quenching-ife__yc4ogdN"
+            ]
+          },
+          "evidence_score": {
+            "100.0": [
+              "sciot-r01-reducing-assay-activit__GngLxfy",
+              "sciot-r03-trp-quenching-ife__yc4ogdN",
+              "sciot-r04-micelle-solubilization__xikDW9t"
+            ],
+            "43.33": [
+              "sciot-r02-kinetics-vehicle-inhib__kJGS9kU"
+            ]
+          },
+          "efficiency_score": {
+            "45.0": [
+              "sciot-r01-reducing-assay-activit__GngLxfy",
+              "sciot-r04-micelle-solubilization__xikDW9t"
+            ],
+            "100.0": [
+              "sciot-r02-kinetics-vehicle-inhib__kJGS9kU",
+              "sciot-r03-trp-quenching-ife__yc4ogdN"
+            ]
+          },
+          "rounds_used": {
+            "5": [
+              "sciot-r01-reducing-assay-activit__GngLxfy",
+              "sciot-r04-micelle-solubilization__xikDW9t"
+            ],
+            "2": [
+              "sciot-r02-kinetics-vehicle-inhib__kJGS9kU"
+            ],
+            "3": [
+              "sciot-r03-trp-quenching-ife__yc4ogdN"
+            ]
+          },
+          "tips_used": {
+            "216": [
+              "sciot-r01-reducing-assay-activit__GngLxfy"
+            ],
+            "25": [
+              "sciot-r02-kinetics-vehicle-inhib__kJGS9kU"
+            ],
+            "102": [
+              "sciot-r03-trp-quenching-ife__yc4ogdN"
+            ],
+            "29": [
+              "sciot-r04-micelle-solubilization__xikDW9t"
+            ]
+          },
+          "blocking_violations": {
+            "4": [
+              "sciot-r01-reducing-assay-activit__GngLxfy"
+            ],
+            "3": [
+              "sciot-r02-kinetics-vehicle-inhib__kJGS9kU",
+              "sciot-r03-trp-quenching-ife__yc4ogdN",
+              "sciot-r04-micelle-solubilization__xikDW9t"
+            ]
+          }
+        },
+        "exception_stats": {
+          "AgentTimeoutError": [
+            "sciot-r01-reducing-assay-activit__GngLxfy",
+            "sciot-r02-kinetics-vehicle-inhib__kJGS9kU"
+          ]
+        }
+      }
+    },
+    "n_input_tokens": 7203133,
+    "n_cache_tokens": 6755456,
+    "n_output_tokens": 484608,
+    "cost_usd": null
+  },
+  "n_total_trials": 4
+}
